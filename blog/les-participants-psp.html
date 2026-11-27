@@ -21,6 +21,7 @@ tailwind.config={theme:{extend:{colors:{navy:{DEFAULT:'#0F2A3D',900:'#0A1D2B',80
 <style>
   .grid-bg{background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px}
 </style>
+<link rel="stylesheet" href="../assets/anim.css">
 </head>
 
 <body class="bg-white text-slate-700 antialiased">
@@ -222,5 +223,6 @@ tailwind.config={theme:{extend:{colors:{navy:{DEFAULT:'#0F2A3D',900:'#0A1D2B',80
   });
   mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 </script>
+<script src="../assets/anim.js"></script>
 </body>
 </html>

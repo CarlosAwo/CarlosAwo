@@ -1,0 +1,30 @@
+/* Animations partagées du portfolio — désactivées si prefers-reduced-motion */
+@keyframes anim-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes anim-fade{from{opacity:0}to{opacity:1}}
+@keyframes anim-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes anim-pulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes anim-spin{to{transform:rotate(360deg)}}
+
+body{animation:anim-fade .5s ease both}
+.anim-up{opacity:0;animation:anim-up .8s cubic-bezier(.2,.7,.2,1) forwards}
+.float-y{animation:anim-float 6s ease-in-out infinite}
+.blob-pulse{animation:anim-pulse 9s ease-in-out infinite}
+.ring-spin{animation:anim-spin 24s linear infinite}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.on{opacity:1;transform:none}
+
+#scroll-bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#D9925F,#F7E7DA);z-index:70;pointer-events:none}
+
+/* micro-interactions */
+a,button{transition:color .2s ease,background-color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+a.rounded-xl:hover,button.rounded-xl:hover{transform:translateY(-2px)}
+article img{transition:transform .6s ease}
+article:hover>img,article:hover>a img{transform:scale(1.03)}
+main article.overflow-hidden{overflow:hidden}
+
+@media (prefers-reduced-motion:reduce){
+  body,.anim-up,.float-y,.blob-pulse,.ring-spin{animation:none!important}
+  .anim-up,.reveal{opacity:1!important;transform:none!important;transition:none!important}
+  #scroll-bar{display:none}
+}
