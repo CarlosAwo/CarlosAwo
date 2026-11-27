@@ -49,3 +49,15 @@
     addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
   }
 })();
+
+// 5. Inclinaison 3D de la photo qui suit la souris
+(function(){
+  var t=document.querySelector('.photo-tilt');
+  if(!t||matchMedia('(prefers-reduced-motion:reduce)').matches||matchMedia('(hover:none)').matches)return;
+  var hero=t.closest('section');
+  hero.addEventListener('mousemove',function(e){
+    var r=t.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;
+    t.style.setProperty('--rx',(x*22).toFixed(2)+'deg');t.style.setProperty('--ry',(-y*22).toFixed(2)+'deg');
+  });
+  hero.addEventListener('mouseleave',function(){t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')});
+})();
