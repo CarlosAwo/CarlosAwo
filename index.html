@@ -2,9 +2,11 @@
 <html lang="fr" class="scroll-smooth">
 <head>
 <meta charset="UTF-8">
+<script src="assets/lang.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Carlos Awo · Lead Engineer Backend & Fullstack</title>
 <meta name="description" content="Carlos Awo, Lead Engineer backend et fullstack (Ruby on Rails). Plateformes web, APIs, systèmes de paiement et outils métier. Freelance et consulting.">
+<link rel="alternate" hreflang="fr" href="index.html"><link rel="alternate" hreflang="en" href="en.html">
 <meta name="author" content="Carlos Awo">
 <meta name="robots" content="index, follow">
 <meta property="og:title" content="Carlos Awo · Lead Engineer Backend & Fullstack">
@@ -45,13 +47,14 @@ tailwind.config={theme:{extend:{colors:{navy:{DEFAULT:'#0F2A3D',900:'#0A1D2B',80
       <a href="#debuts" class="hover:text-gold">Débuts</a>
       <a href="#blog" class="hover:text-gold">Blog</a>
       <a href="#contact" class="px-4 py-2 rounded-lg bg-gold text-navy font-semibold hover:bg-gold-600 hover:text-white">Me contacter</a>
+      <div class="inline-flex rounded-full border border-white/25 text-xs font-semibold overflow-hidden" role="group" aria-label="Language"><a href="index.html" hreflang="fr" data-lang="fr" class="px-2.5 py-1 bg-gold text-navy">FR</a><a href="en.html" hreflang="en" data-lang="en" class="px-2.5 py-1 text-slate-300 hover:bg-white/10">EN</a></div>
     </div>
     <button class="md:hidden text-white p-2" aria-label="Ouvrir le menu" onclick="document.getElementById('mnav').classList.toggle('hidden')" data-burger>
       <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </nav>
   <div id="mnav" class="hidden md:hidden bg-navy-900 border-t border-white/10 px-5 py-4 space-y-3 text-slate-200">
-    <a href="#expertise" class="block">Expertise</a><a href="#projets" class="block">Projets</a><a href="#parcours" class="block">Parcours</a><a href="#stack" class="block">Stack</a><a href="#freelance" class="block">Freelance</a><a href="#debuts" class="block">Débuts</a><a href="#blog" class="block">Blog</a><a href="#contact" class="block text-gold font-semibold">Me contacter</a>
+    <a href="#expertise" class="block">Expertise</a><a href="#projets" class="block">Projets</a><a href="#parcours" class="block">Parcours</a><a href="#stack" class="block">Stack</a><a href="#freelance" class="block">Freelance</a><a href="#debuts" class="block">Débuts</a><a href="#blog" class="block">Blog</a><a href="#contact" class="block text-gold font-semibold">Me contacter</a><div><div class="inline-flex rounded-full border border-white/25 text-xs font-semibold overflow-hidden" role="group" aria-label="Language"><a href="index.html" hreflang="fr" data-lang="fr" class="px-2.5 py-1 bg-gold text-navy" aria-current="true">FR</a><a href="en.html" hreflang="en" data-lang="en" class="px-2.5 py-1 text-slate-300 hover:bg-white/10">EN</a></div></div>
   </div>
 </header>
 
