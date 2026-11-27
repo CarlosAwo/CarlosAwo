@@ -1,16 +1,63 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config={theme:{extend:{colors:{navy:{DEFAULT:'#0F2A3D',900:'#0A1D2B',700:'#17384F'},gold:{DEFAULT:'#D9925F',600:'#B87333'}},fontFamily:{sans:['Inter','system-ui','sans-serif']}}}}</script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>.grid-bg{background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px}</style>
 
-    <title>Vite + Vue</title>
+    <title>Panier e-commerce · Premiers projets · Carlos Awo</title>
     <script type="module" crossorigin src="./assets/index-BOu2BKEf.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DZIK0GOs.css">
+      <style>body{display:block;min-height:0;place-items:normal;color:#334155}#app{max-width:72rem;padding:0}header button,footer button{background:transparent}</style>
   </head>
-  <body>
-    <div id="app"></div>
+  <body class="bg-white text-slate-700 antialiased font-sans">
+<!-- Navigation -->
+<header class="fixed inset-x-0 top-0 z-50 bg-navy/95 backdrop-blur shadow-lg">
+  <nav class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a href="../.../../blog/index.html" class="flex items-center gap-2 font-bold text-white">
+      <span class="w-9 h-9 rounded-lg bg-gold/15 border border-gold/40 grid place-items-center text-gold text-sm">CA</span>
+      <span>Carlos Awo</span>
+    </a>
+    <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+      <a href="../.../../blog/index.html#expertise" class="hover:text-gold">Expertise</a>
+      <a href="../.../../blog/index.html#projets" class="hover:text-gold">Projets</a>
+      <a href="../.../../blog/index.html#parcours" class="hover:text-gold">Parcours</a>
+      <a href="../.../../blog/index.html#stack" class="hover:text-gold">Stack</a>
+      <a href="../.../../blog/index.html#freelance" class="hover:text-gold">Freelance</a>
+      <a href="../../blog/index.html" class="hover:text-gold">Blog</a>
+      <a href="../.../../blog/index.html#contact" class="px-4 py-2 rounded-lg bg-gold text-navy font-semibold hover:bg-gold-600 hover:text-white">Me contacter</a>
+    </div>
+    <button id="menu-btn" class="md:hidden text-white p-2" aria-label="Ouvrir le menu" aria-expanded="false">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+  <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-t border-white/10 px-5 py-4 space-y-3 text-slate-200">
+    <a href="../.../../blog/index.html#expertise" class="block">Expertise</a><a href="../.../../blog/index.html#projets" class="block">Projets</a><a href="../.../../blog/index.html#parcours" class="block">Parcours</a><a href="../.../../blog/index.html#stack" class="block">Stack</a><a href="../.../../blog/index.html#freelance" class="block">Freelance</a><a href="../../blog/index.html" class="block">Blog</a><a href="../.../../blog/index.html#contact" class="block text-gold font-semibold">Me contacter</a>
+  </div>
+</header>
+<section class="relative bg-navy grid-bg text-white pt-28 pb-12">
+  <div class="max-w-4xl mx-auto px-5 text-center">
+    <p class="text-xs font-semibold tracking-[.2em] text-gold uppercase">Premiers projets</p>
+    <h1 class="mt-2 text-3xl md:text-5xl font-extrabold">Panier e-commerce</h1>
+    <p class="mt-4 text-slate-300 max-w-2xl mx-auto">Panier d’achat dynamique.<br><em>Fait en : Vue.js</em></p>
+    <a href="../../index.html#debuts" class="mt-6 inline-block px-5 py-2.5 rounded-xl border border-white/20 font-semibold hover:bg-white/10">← Retour au portfolio</a>
+  </div>
+</section>
+    <main class="max-w-6xl mx-auto px-5 py-12"><div id="app"></div></main>
+<footer class="bg-navy-900 text-slate-400 text-sm">
+  <div class="max-w-6xl mx-auto px-5 py-8 flex flex-col md:flex-row gap-3 justify-between">
+    <p>© <span id="current-year"></span> Carlos Awo · Lead Engineer Backend &amp; Fullstack</p>
+    <p class="flex gap-5"><a href="https://github.com/CarlosAwo" class="hover:text-gold">GitHub</a><a href="https://linkedin.com/in/carlos-awo/" class="hover:text-gold">LinkedIn</a><a href="../../blog/index.html" class="hover:text-gold">Blog</a><a href="../.../../blog/index.html" class="hover:text-gold">Portfolio</a></p>
+  </div>
+</footer>
+<script>
+  document.getElementById('current-year').textContent = new Date().getFullYear();
+  const menuBtn = document.getElementById('menu-btn'), mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+</script>
   </body>
 </html>

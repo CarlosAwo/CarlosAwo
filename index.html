@@ -1,372 +1,320 @@
-<!-- autheur: AWO CARLOS -->
-<!-- site web : https://awo-carlos.dev/ -->
-<!-- addresse mail:awocarlos55@gmail.com -->
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 <head>
-  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carlos Awo · Lead Engineer Backend & Fullstack</title>
+<meta name="description" content="Carlos Awo, Lead Engineer backend et fullstack (Ruby on Rails). Plateformes web, APIs, systèmes de paiement et outils métier. Freelance et consulting.">
+<meta name="author" content="Carlos Awo">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Carlos Awo · Lead Engineer Backend & Fullstack">
+<meta property="og:description" content="Plateformes web fiables, du backend à la mise en production : APIs, paiements, secteur public, outils métier.">
+<meta property="og:image" content="images/carlos-awo.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230F2A3D'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='%23D9925F' font-family='Arial' font-weight='700'>CA</text></svg>">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{navy:{DEFAULT:'#0F2A3D',900:'#0A1D2B',800:'#0F2A3D',700:'#17384F',600:'#1F4761'},gold:{DEFAULT:'#D9925F',600:'#B87333',100:'#F7E7DA'},mist:'#9E9EA0'},fontFamily:{sans:['Inter','system-ui','sans-serif']}}}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+<style>
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.on{opacity:1;transform:none}
+  .grid-bg{background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body class="bg-white text-slate-700 antialiased">
 
-	<title>Awo Carlos || Portfolio || developer web </title>
+<!-- NAV -->
+<header id="top" class="fixed inset-x-0 top-0 z-50 transition-all duration-300" data-nav>
+  <nav class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2 font-bold text-white" data-navtext>
+      <span class="w-9 h-9 rounded-lg bg-gold/15 border border-gold/40 grid place-items-center text-gold text-sm">CA</span>
+      <span>Carlos Awo</span>
+    </a>
+    <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300" data-navlinks>
+      <a href="#expertise" class="hover:text-gold">Expertise</a>
+      <a href="#projets" class="hover:text-gold">Projets</a>
+      <a href="#parcours" class="hover:text-gold">Parcours</a>
+      <a href="#stack" class="hover:text-gold">Stack</a>
+      <a href="#freelance" class="hover:text-gold">Freelance</a>
+      <a href="#debuts" class="hover:text-gold">Débuts</a>
+      <a href="#blog" class="hover:text-gold">Blog</a>
+      <a href="#contact" class="px-4 py-2 rounded-lg bg-gold text-navy font-semibold hover:bg-gold-600 hover:text-white">Me contacter</a>
+    </div>
+    <button class="md:hidden text-white p-2" aria-label="Ouvrir le menu" onclick="document.getElementById('mnav').classList.toggle('hidden')" data-burger>
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+  <div id="mnav" class="hidden md:hidden bg-navy-900 border-t border-white/10 px-5 py-4 space-y-3 text-slate-200">
+    <a href="#expertise" class="block">Expertise</a><a href="#projets" class="block">Projets</a><a href="#parcours" class="block">Parcours</a><a href="#stack" class="block">Stack</a><a href="#freelance" class="block">Freelance</a><a href="#debuts" class="block">Débuts</a><a href="#blog" class="block">Blog</a><a href="#contact" class="block text-gold font-semibold">Me contacter</a>
+  </div>
+</header>
 
-	<meta name="keywords" content="programmation, HTML, CSS, developpeur web,developpeur fullstack, 
-  developpeur frontend, javascript, php, awo, carlos, awo carlos, awo carlos developpeur web">
+<!-- HERO -->
+<section class="relative bg-navy grid-bg text-white pt-32 pb-24 overflow-hidden">
+  <div class="absolute -top-32 -right-32 w-[28rem] h-[28rem] rounded-full bg-gold/10 blur-3xl"></div>
+  <div class="relative max-w-6xl mx-auto px-5 grid md:grid-cols-[1fr_auto] gap-12 items-center">
+    <div>
+      <div class="flex flex-wrap items-center gap-3"><p class="text-xs font-semibold tracking-[.2em] text-gold uppercase">Lead Engineer · Backend & Fullstack</p><a href="#freelance" class="inline-flex items-center text-xs font-semibold px-3 py-1 rounded-full border border-white/20 text-slate-200 hover:bg-white/10">Freelance & consulting</a></div>
+      <h1 class="mt-5 text-4xl md:text-6xl font-extrabold leading-tight">Je conçois des plateformes web <span class="text-gold">fiables</span>, du backend à la mise en production.</h1>
+      <p class="mt-6 text-lg text-slate-300 max-w-2xl">Lead Engineer (Ruby on Rails) avec plus de 4 ans d’expérience : applications web, APIs, systèmes de paiement, plateformes pour le secteur public et outils métier. J’ai notamment mené l’intégration au <b class="text-white">système de paiement instantané PI-SPI de la BCEAO</b> jusqu’en production.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#freelance" class="px-6 py-3 rounded-xl bg-gold text-navy font-semibold hover:bg-gold-600 hover:text-white transition">Travailler avec moi</a>
+        <a href="#projets" class="px-6 py-3 rounded-xl border border-white/20 font-semibold hover:bg-white/10 transition">Voir mes projets</a>
+        <button type="button" onclick="openCV()" class="px-6 py-3 rounded-xl border border-white/20 font-semibold hover:bg-white/10 transition">Voir mon CV</button>
+        <a href="docs/CV_Carlos_Awo.pdf" download class="px-4 py-3 rounded-xl border border-white/20 font-semibold hover:bg-white/10 transition" aria-label="Télécharger mon CV" title="Télécharger mon CV">⤓</a>
+        <a href="https://linkedin.com/in/carlos-awo/" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl border border-white/20 hover:bg-white/10 transition" aria-label="LinkedIn"><i class="devicon-linkedin-plain text-xl"></i></a>
+        <a href="https://github.com/CarlosAwo" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl border border-white/20 hover:bg-white/10 transition" aria-label="GitHub"><i class="devicon-github-original text-xl"></i></a>
+      </div>
+    </div>
+    <div class="justify-self-center"><div class="relative p-3 rounded-full bg-gradient-to-br from-gold via-gold/40 to-transparent"><img src="images/carlos-awo.jpg" alt="Portrait de Carlos Awo" class="w-64 h-64 md:w-80 md:h-80 rounded-full object-cover border-8 border-navy"></div></div>
+  </div>
+  <!-- KPIs -->
+  <div class="relative max-w-6xl mx-auto px-5 mt-16 grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="rounded-2xl bg-white/5 border border-white/10 p-5"><p class="text-3xl font-extrabold text-gold">4+ ans</p><p class="text-sm text-slate-400 mt-1">d’expérience en production</p></div>
+    <div class="rounded-2xl bg-white/5 border border-white/10 p-5"><p class="text-3xl font-extrabold text-gold">10 000+</p><p class="text-sm text-slate-400 mt-1">transactions par mois</p></div>
+    <div class="rounded-2xl bg-white/5 border border-white/10 p-5"><p class="text-3xl font-extrabold text-gold">6</p><p class="text-sm text-slate-400 mt-1">plateformes majeures livrées</p></div>
+    <div class="rounded-2xl bg-white/5 border border-white/10 p-5"><p class="text-3xl font-extrabold text-gold">19</p><p class="text-sm text-slate-400 mt-1">développeurs formés ou encadrés</p></div>
+  </div>
+</section>
 
-  <meta name="description" content="Awo Carlos developpeur web fullstack Junior presentant les competences et les projets sur lesquels a travailllé">
+<!-- PARTNERS STRIP -->
+<section class="border-b border-slate-200 bg-slate-50">
+  <div class="max-w-6xl mx-auto px-5 py-6 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
+    <span class="font-semibold text-navy">APIs de paiement intégrées :</span>
+    <span class="text-slate-500">Airtel Money</span><span class="text-slate-500">Moov Money</span><span class="text-slate-500">Zamani Cash</span><span class="text-slate-500">Coris Money</span><span class="text-slate-500">Nita</span><span class="text-slate-500">Amana</span><span class="text-slate-500">PI-SPI (BCEAO)</span>
+  </div>
+</section>
 
-  <meta name="revised" content="Awo Carlos, 22/04/2022">
+<!-- EXPERTISE -->
+<section id="expertise" class="py-24">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center"><p class="text-xs font-semibold tracking-[.2em] text-gold-600 uppercase">Expertise</p>
+    <h2 class="mt-2 text-3xl md:text-4xl font-extrabold text-navy">Ce que j’apporte à une équipe</h2></div>
+    <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <article class="reveal rounded-2xl border border-slate-200 p-6 hover:shadow-xl hover:-translate-y-1 transition">
+        <div class="w-12 h-12 rounded-xl bg-navy text-gold grid place-items-center text-xl">⌘</div>
+        <h3 class="mt-5 font-bold text-navy text-lg">Architecture backend</h3>
+        <p class="mt-2 text-sm">Rails, APIs REST, architecture event-driven, machines à états, concurrence en base, jobs asynchrones.</p>
+      </article>
+      <article class="reveal rounded-2xl border border-slate-200 p-6 hover:shadow-xl hover:-translate-y-1 transition">
+        <div class="w-12 h-12 rounded-xl bg-navy text-gold grid place-items-center text-xl">◧</div>
+        <h3 class="mt-5 font-bold text-navy text-lg">Développement fullstack</h3>
+        <p class="mt-2 text-sm">Applications web complètes : Ruby on Rails, Vue.js, JavaScript, Tailwind CSS, de la base de données à l’interface.</p>
+      </article>
+      <article class="reveal rounded-2xl border border-slate-200 p-6 hover:shadow-xl hover:-translate-y-1 transition">
+        <div class="w-12 h-12 rounded-xl bg-navy text-gold grid place-items-center text-xl">⇄</div>
+        <h3 class="mt-5 font-bold text-navy text-lg">Paiements & intégrations</h3>
+        <p class="mt-2 text-sm">PI-SPI (BCEAO), mobile money, API Gateway, webhooks, réconciliation, sécurité PCI DSS.</p>
+      </article>
+      <article class="reveal rounded-2xl border border-slate-200 p-6 hover:shadow-xl hover:-translate-y-1 transition">
+        <div class="w-12 h-12 rounded-xl bg-navy text-gold grid place-items-center text-xl">★</div>
+        <h3 class="mt-5 font-bold text-navy text-lg">Leadership & transmission</h3>
+        <p class="mt-2 text-sm">5 développeurs juniors encadrés, 14 jeunes formés en 6 mois, revues de code et règles de conception.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-  <meta name="author" content="Awo Carlos, awo-carlos.dev, awocarlos55@gmail.com">
+<!-- PROJECTS -->
+<section id="projets" class="py-24 bg-slate-50">
+  <div class="max-w-6xl mx-auto px-5">
+    <p class="text-xs font-semibold tracking-[.2em] text-gold-600 uppercase">Projets</p>
+    <h2 class="mt-2 text-3xl md:text-4xl font-extrabold text-navy">Réalisations marquantes</h2>
+    <p class="mt-3 text-slate-500 max-w-2xl">Paiements, secteur public, plateformes métier et formation. Certains clients sont présentés de manière générique par confidentialité.</p>
 
-
-   <meta name="robots" content="index, follow" />
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-      <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
-  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
-  </head>
-
-  <body class="bg-gray-100">
-
-    <!-- Navigation -->
-    <nav class="bg-white shadow-lg">
-      <div class="container mx-auto px-6 py-3 md:flex md:justify-between md:items-center">
-        <div class="flex items-center justify-between">
-          <div class="text-xl font-semibold text-gray-700">My Portfolio</div>
-          <button id="menu-btn" class="md:hidden rounded-lg focus:outline-none focus:shadow-outline-gray" aria-label="Toggle Menu" aria-expanded="false">
-            <svg fill="currentColor" viewBox="0 0 20 20" class="w-6 h-6">
-              <path
-                class="hidden fill-current"
-                d="M0,20 h20 v-2.5 h-20 v2.5Z M0,11 h20 v-2.5 h-20 v2.5Z M0,2.5 h20 v-2.5 h-20 v2.5Z"
-              />
-              <path
-                class="inline-flex fill-current"
-                d="M0,20 h20 v-2.5 h-20 v2.5Z M0,6.5 h20 v-2.5 h-20 v2.5Z"
-              />
-            </svg>
-          </button>
-        </div>
-        <div id="mobile-menu" class="md:flex md:items-center md:mt-0 hidden">
-          <a href="#" class="block mt-4 md:inline-block md:mt-0 md:ml-6 text-gray-700 hover:text-gray-900 transition-colors duration-300">Home</a>
-          <a href="#works" class="block mt-4 md:inline-block md:mt-0 md:ml-6 text-gray-700 hover:text-gray-900 transition-colors duration-300">Works</a>
-          <a href="#skills" class="block mt-4 md:inline-block md:mt-0 md:ml-6 text-gray-700 hover:text-gray-900 transition-colors duration-300">Skills</a>
-          <a href="./blog/index.html" class="block mt-4 md:inline-block md:mt-0 md:ml-6 text-gray-700 hover:text-gray-900 transition-colors duration-300">Blog</a>
+    <!-- Featured -->
+    <article class="reveal mt-12 rounded-3xl bg-navy text-white p-8 md:p-10 grid md:grid-cols-[1.2fr_1fr] gap-10">
+      <div>
+        <div class="flex items-center gap-3"><span class="px-3 py-1 rounded-full bg-gold text-navy text-xs font-bold">Projet phare</span><span class="text-sm text-slate-400">2026 · en production</span></div>
+        <h3 class="mt-4 text-2xl md:text-3xl font-extrabold">Intégration à la PI-SPI de la BCEAO</h3>
+        <p class="mt-3 text-slate-300">Raccordement d’iFutur au système de paiement instantané interopérable de l’UEMOA, de la sandbox jusqu’à la mise en production, avec validation des tests de certification.</p>
+        <div class="mt-6 flex flex-wrap gap-2 text-xs">
+          <span class="px-2.5 py-1 rounded-full bg-white/10">ISO 20022</span><span class="px-2.5 py-1 rounded-full bg-white/10">Webhooks AIP</span><span class="px-2.5 py-1 rounded-full bg-white/10">OAuth2 / mTLS</span><span class="px-2.5 py-1 rounded-full bg-white/10">PostgreSQL</span><span class="px-2.5 py-1 rounded-full bg-white/10">Rails 8</span>
         </div>
       </div>
-    </nav>
+      <ul class="space-y-3 text-sm text-slate-200">
+        <li class="flex gap-3"><span class="text-gold">◆</span>Cœur transactionnel : paiements émis et reçus, retours, annulations, demandes de paiement (RTP).</li>
+        <li class="flex gap-3"><span class="text-gold">◆</span>Concurrence en base : verrouillage pessimiste et débit atomique, pour éviter les doubles débits.</li>
+        <li class="flex gap-3"><span class="text-gold">◆</span>Architecture event-driven : journal central routant les callbacks asynchrones de l’AIP.</li>
+        <li class="flex gap-3"><span class="text-gold">◆</span>Moteur de tarification conforme à la grille BCEAO (catégories, pays, taxes, seuil de gratuité).</li>
+        <li class="flex gap-3"><span class="text-gold">◆</span>Heartbeat de disponibilité résilient aux déploiements (cron + relais SQL de secours).</li>
+      </ul>
+    </article>
 
-    <!-- Hero Section -->
-    <section class="bg-[#FF9800] border-b py-8">
-      <div class="container mx-auto flex flex-col md:flex-row items-center justify-center px-4">
-        <div class="mb-4 md:mb-0 md:w-1/3">
-          <img src="./carlos.png" class="shadow-lg drop-shadow-2xl rounded-full w-48 h-48">
-        </div>
-        <div class="md:w-2/3">
-          <h1 class="text-3xl font-bold text-gray-800 mb-2">Hi, I'm Carlos Awo</h1>
-          <h2 class="text-xl font-normal text-gray-800 mb-2">Fullstack Web Developer</h2>
-          <p class="text-gray-700 mb-4">
-            I'm a passionate web developer with over 5 years of experience in creating responsive and user-friendly websites. I specialize in fullstack development, particularly using Ruby on Rails to build robust, scalable web applications. I also have expertise in front-end technologies like HTML, CSS, and JavaScript, allowing me to create seamless and dynamic user experiences.
-          </p>
-          <div class="flex space-x-4">
-            <a href="#contact_me" class="inline-block bg-gray-800 text-white font-bold py-2 px-6 rounded-lg hover:bg-gray-700 transition-transform transform hover:-translate-y-1 hover:shadow-lg duration-300">Contact Me</a>
-            <a href="https://www.linkedin.com/in/carlos-awo/" class="inline-block bg-gray-800 text-white font-bold py-2 px-6 rounded-lg hover:bg-gray-700 transition-transform transform hover:-translate-y-1 hover:shadow-lg duration-300">LinkedIn</a>
-            <a href="./docs/cv_carlos_awo_en.pdf" class="inline-block bg-gray-800 text-white font-bold py-2 px-6 rounded-lg hover:bg-gray-700 transition-transform transform hover:-translate-y-1 hover:shadow-lg duration-300">CV</a>
-          </div>
-        </div>
+    <div class="mt-8 grid md:grid-cols-2 gap-6" id="projectGrid"></div>
+  </div>
+</section>
+
+<!-- PARCOURS -->
+<section id="parcours" class="py-24">
+  <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-[1fr_1.4fr] gap-14">
+    <div>
+      <p class="text-xs font-semibold tracking-[.2em] text-gold-600 uppercase">Parcours</p>
+      <h2 class="mt-2 text-3xl md:text-4xl font-extrabold text-navy">De l’intégration d’APIs au lead d’équipe</h2>
+      <p class="mt-4 text-slate-500">Plus de quatre ans chez iFutur, établissement de paiement : de l’intégration des APIs partenaires à la conception d’architectures de paiement critiques.</p>
+      <div class="mt-6 flex flex-wrap gap-3"><button type="button" onclick="openCV()" class="px-5 py-2.5 rounded-xl bg-navy text-white font-semibold hover:bg-navy-700">Voir le CV complet</button><a href="docs/CV_Carlos_Awo.pdf" download class="px-5 py-2.5 rounded-xl border border-navy text-navy font-semibold hover:bg-slate-100">Télécharger (PDF)</a></div>
+    </div>
+    <ol class="relative border-l-2 border-slate-200 ml-2 space-y-10">
+      <li class="reveal ml-8"><span class="absolute -left-[9px] w-4 h-4 rounded-full bg-gold ring-4 ring-white"></span><p class="text-sm font-semibold text-gold-600">2023 – Aujourd’hui</p><h3 class="text-xl font-bold text-navy">Lead Engineer (Backend) · iFutur</h3><p class="mt-1 text-sm">PI-SPI, plateforme de subventions financée par la Banque mondiale, plateforme gouvernementale, I-Money, I-Pay Money, Cash Transfert.</p></li>
+      <li class="reveal ml-8"><span class="absolute -left-[9px] w-4 h-4 rounded-full bg-navy ring-4 ring-white"></span><p class="text-sm font-semibold text-gold-600">Janv. – Juin 2025</p><h3 class="text-xl font-bold text-navy">Formateur · iFUTUR Boost</h3><p class="mt-1 text-sm">Projet Gwani / PEEJ avec Swisscontact : 14 jeunes formés en 6 mois. Modules back-end Ruby on Rails, APIs REST, SQL.</p></li>
+      <li class="reveal ml-8"><span class="absolute -left-[9px] w-4 h-4 rounded-full bg-navy ring-4 ring-white"></span><p class="text-sm font-semibold text-gold-600">Juil. – Déc. 2022</p><h3 class="text-xl font-bold text-navy">API Integration Engineer · iFutur</h3><p class="mt-1 text-sm">Intégration et standardisation des APIs partenaires, tests sandbox, sécurité des APIs, documentation technique.</p></li>
+      <li class="reveal ml-8"><span class="absolute -left-[9px] w-4 h-4 rounded-full bg-slate-300 ring-4 ring-white"></span><p class="text-sm font-semibold text-gold-600">2021 – 2022</p><h3 class="text-xl font-bold text-navy">BTS Télécommunications et Réseaux</h3><p class="mt-1 text-sm">Institut Africain de Technologie (I.A.T).</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack" class="py-24 bg-slate-50">
+  <div class="max-w-6xl mx-auto px-5">
+    <p class="text-xs font-semibold tracking-[.2em] text-gold-600 uppercase">Stack</p>
+    <h2 class="mt-2 text-3xl md:text-4xl font-extrabold text-navy">Outils du quotidien</h2>
+    <div class="mt-10 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4" id="stackGrid"></div>
+  </div>
+</section>
+
+<!-- PREMIERS PROJETS -->
+<section id="debuts" class="py-20">
+  <div class="max-w-6xl mx-auto px-5">
+    <p class="text-xs font-semibold tracking-[.2em] text-gold-600 uppercase">Premiers projets</p>
+    <h2 class="mt-2 text-2xl md:text-3xl font-extrabold text-navy">Là où tout a commencé</h2>
+    <p class="mt-2 text-slate-500 text-sm">Exercices et mini-applications de mes débuts en développement web.</p>
+    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-slate-200">
+      <a href="projets/calculatrice/index.html" class="group border-b border-r border-slate-200 p-5 hover:bg-slate-50"><p class="text-[11px] text-slate-400">JavaScript</p><h3 class="mt-1 font-semibold text-navy">Calculatrice</h3><p class="mt-1 text-sm text-slate-500">Opérations de base dans une interface simple.</p><p class="mt-3 text-sm font-semibold text-gold-600 group-hover:translate-x-1 transition">Voir →</p></a>
+      <a href="projets/draw_boxes/index.html" class="group border-b border-r border-slate-200 p-5 hover:bg-slate-50"><p class="text-[11px] text-slate-400">JavaScript</p><h3 class="mt-1 font-semibold text-navy">Draw Boxes</h3><p class="mt-1 text-sm text-slate-500">Petit jeu de dessin en pixels, case par case.</p><p class="mt-3 text-sm font-semibold text-gold-600 group-hover:translate-x-1 transition">Voir →</p></a>
+      <a href="projets/random_color/index.html" class="group border-b border-r border-slate-200 p-5 hover:bg-slate-50"><p class="text-[11px] text-slate-400">JavaScript</p><h3 class="mt-1 font-semibold text-navy">Random Color</h3><p class="mt-1 text-sm text-slate-500">Génère une couleur CSS aléatoire.</p><p class="mt-3 text-sm font-semibold text-gold-600 group-hover:translate-x-1 transition">Voir →</p></a>
+      <a href="projets/juste_nombre/index.html" class="group border-b border-r border-slate-200 p-5 hover:bg-slate-50"><p class="text-[11px] text-slate-400">JavaScript</p><h3 class="mt-1 font-semibold text-navy">Juste Nombre</h3><p class="mt-1 text-sm text-slate-500">Deviner un nombre entre 0 et 30.</p><p class="mt-3 text-sm font-semibold text-gold-600 group-hover:translate-x-1 transition">Voir →</p></a>
+      <a href="projets/carousel/index.html" class="group border-b border-r border-slate-200 p-5 hover:bg-slate-50"><p class="text-[11px] text-slate-400">HTML · CSS · JS</p><h3 class="mt-1 font-semibold text-navy">Carousel</h3><p class="mt-1 text-sm text-slate-500">Défilement de contenus en carrousel.</p><p class="mt-3 text-sm font-semibold text-gold-600 group-hover:translate-x-1 transition">Voir →</p></a>
+      <a href="projets/chat/index.html" class="group border-b border-r border-slate-200 p-5 hover:bg-slate-50"><p class="text-[11px] text-slate-400">JavaScript</p><h3 class="mt-1 font-semibold text-navy">Chat</h3><p class="mt-1 text-sm text-slate-500">Interface de messagerie multi-utilisateurs.</p><p class="mt-3 text-sm font-semibold text-gold-600 group-hover:translate-x-1 transition">Voir →</p></a>
+      <a href="projets/quizz/index.html" class="group border-b border-r border-slate-200 p-5 hover:bg-slate-50"><p class="text-[11px] text-slate-400">JavaScript</p><h3 class="mt-1 font-semibold text-navy">Quiz</h3><p class="mt-1 text-sm text-slate-500">Questionnaire interactif avec score.</p><p class="mt-3 text-sm font-semibold text-gold-600 group-hover:translate-x-1 transition">Voir →</p></a>
+      <a href="projets/e_commerce/index.html" class="group border-b border-r border-slate-200 p-5 hover:bg-slate-50"><p class="text-[11px] text-slate-400">Vue.js</p><h3 class="mt-1 font-semibold text-navy">Panier e-commerce</h3><p class="mt-1 text-sm text-slate-500">Panier d’achat dynamique.</p><p class="mt-3 text-sm font-semibold text-gold-600 group-hover:translate-x-1 transition">Voir →</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" class="py-20 bg-slate-50">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div><p class="text-xs font-semibold tracking-[.2em] text-gold-600 uppercase">Blog</p>
+      <h2 class="mt-2 text-2xl md:text-3xl font-extrabold text-navy">Série PI-SPI : 30 articles pour comprendre</h2>
+      <p class="mt-2 text-slate-500 text-sm">Le système de paiement instantané de la BCEAO expliqué pas à pas.</p></div>
+      <a href="blog/index.html" class="text-sm font-semibold text-navy underline underline-offset-4">Tous les articles →</a>
+    </div>
+    <div class="mt-8 divide-y divide-slate-200 border-y border-slate-200">
+      <a href="blog/cest-quoi-pi.html" class="group flex items-center gap-5 py-4"><span class="text-xs font-semibold text-gold-600 w-10 shrink-0">1/30</span><span class="flex-1 font-semibold text-navy group-hover:text-gold-600">C’est quoi PI ?</span><span class="hidden sm:block text-xs text-slate-400">23 juil. 2026 · 5 min</span><span class="text-gold-600">→</span></a>
+      <a href="blog/pourquoi-pi-spi.html" class="group flex items-center gap-5 py-4"><span class="text-xs font-semibold text-gold-600 w-10 shrink-0">2/30</span><span class="flex-1 font-semibold text-navy group-hover:text-gold-600">Pourquoi PI-SPI ?</span><span class="hidden sm:block text-xs text-slate-400">24 juil. 2026 · 6 min</span><span class="text-gold-600">→</span></a>
+      <a href="blog/les-participants-psp.html" class="group flex items-center gap-5 py-4"><span class="text-xs font-semibold text-gold-600 w-10 shrink-0">3/30</span><span class="flex-1 font-semibold text-navy group-hover:text-gold-600">Les participants, ou PSP</span><span class="hidden sm:block text-xs text-slate-400">27 juil. 2026 · 6 min</span><span class="text-gold-600">→</span></a>
+      <a href="blog/le-rac-alias.html" class="group flex items-center gap-5 py-4"><span class="text-xs font-semibold text-gold-600 w-10 shrink-0">4/30</span><span class="flex-1 font-semibold text-navy group-hover:text-gold-600">Le RAC : identifier un compte sans son numéro</span><span class="hidden sm:block text-xs text-slate-400">27 juil. 2026 · 5 min</span><span class="text-gold-600">→</span></a>
+      <a href="blog/rac-architecture.html" class="group flex items-center gap-5 py-4"><span class="text-xs font-semibold text-gold-600 w-10 shrink-0">5/30</span><span class="flex-1 font-semibold text-navy group-hover:text-gold-600">RAC : ce qu’il faut faire côté architecture</span><span class="hidden sm:block text-xs text-slate-400">28 juil. 2026 · 8 min</span><span class="text-gold-600">→</span></a>
+      <a href="blog/alias-par-type-client.html" class="group flex items-center gap-5 py-4"><span class="text-xs font-semibold text-gold-600 w-10 shrink-0">6/30</span><span class="flex-1 font-semibold text-navy group-hover:text-gold-600">Quel alias pour quel type de client ?</span><span class="hidden sm:block text-xs text-slate-400">28 juil. 2026 · 7 min</span><span class="text-gold-600">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FREELANCE -->
+<section id="freelance" class="py-24">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="text-xs font-semibold tracking-[.2em] text-gold-600 uppercase">Freelance & consulting</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-extrabold text-navy">Travaillons ensemble</h2>
+        <p class="mt-3 text-slate-500 max-w-2xl">Entreprises, institutions, fintechs et startups : je vous accompagne sur vos projets web, de la conception à la mise en production.</p>
       </div>
-    </section>
-    
-    
-    <!-- Skills Section -->
-    <section id="skills" class="bg-gray-100 py-12">
-      <div class="container mx-auto px-4">
-        <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">My Skills</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-          <!-- Skill 1: HTML/CSS -->
-          <div class="bg-white rounded-lg shadow-md p-6">
-            <div class="flex justify-center items-center mb-6">
-              <img class="h-12 w-12 object-contain" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML icon">
-              <img class="h-12 w-12 object-contain" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS icon">
-            </div>
-            <h3 class="text-2xl font-bold text-gray-800 mb-4">HTML/CSS</h3>
-            <p class="text-gray-700">Proficient in creating semantic, accessible HTML and CSS, with a strong emphasis on writing clean, maintainable, and well-structured code.</p>
-          </div>
-    
-          <!-- Skill 2: Ruby on Rails -->
-          <div class="bg-white rounded-lg shadow-md p-6">
-            <div class="flex justify-center items-center mb-6">
-              <img class="h-12 w-12 object-contain" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rails/rails-original-wordmark.svg" alt="Ruby on Rails icon">
-            </div>
-            <h3 class="text-2xl font-bold text-gray-800 mb-4">Ruby on Rails</h3>
-            <p class="text-gray-700">Experienced in using Ruby on Rails to build robust, scalable web applications with a focus on convention over configuration.</p>
-          </div>
-    
-          <!-- Skill 3: Vue.js -->
-          <div class="bg-white rounded-lg shadow-md p-6">
-            <div class="flex justify-center items-center mb-6">
-              <img class="h-12 w-12 object-contain" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="Vue.js icon">
-            </div>
-            <h3 class="text-2xl font-bold text-gray-800 mb-4">Vue.js</h3>
-            <p class="text-gray-700">Proficient in developing dynamic, single-page applications using Vue.js, with a focus on modularity and performance.</p>
-          </div>
-    
-          <!-- Skill 4: JavaScript -->
-          <div class="bg-white rounded-lg shadow-md p-6">
-            <div class="flex justify-center items-center mb-6">
-              <img class="h-12 w-12 object-contain" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript icon">
-            </div>
-            <h3 class="text-2xl font-bold text-gray-800 mb-4">JavaScript</h3>
-            <p class="text-gray-700">Proficient in using vanilla JavaScript and popular frameworks and libraries to create interactive and dynamic web applications.</p>
-          </div>
-    
-          <!-- Skill 5: Tailwind CSS -->
-          <div class="bg-white rounded-lg shadow-md p-6">
-            <div class="flex justify-center items-center mb-6">
-              <img class="h-12 w-12 object-contain" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS icon">
-            </div>
-            <h3 class="text-2xl font-bold text-gray-800 mb-4">Tailwind CSS</h3>
-            <p class="text-gray-700">Skilled in using Tailwind CSS to create fast and responsive web interfaces, with a focus on utility classes and design consistency.</p>
-          </div>
-    
-          <!-- Skill 6: PHP -->
-          <div class="bg-white rounded-lg shadow-md p-6">
-            <div class="flex justify-center items-center mb-6">
-              <img class="h-12 w-12 object-contain" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP icon">
-            </div>
-            <h3 class="text-2xl font-bold text-gray-800 mb-4">PHP</h3>
-            <p class="text-gray-700">Experienced in using PHP to develop server-side logic, dynamic web pages, and interact with databases.</p>
-          </div>
-    
-          <!-- Skill 7: Node.js -->
-          <div class="bg-white rounded-lg shadow-md p-6">
-            <div class="flex justify-center items-center mb-6">
-              <img class="h-12 w-12 object-contain" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js icon">
-            </div>
-            <h3 class="text-2xl font-bold text-gray-800 mb-4">Node.js</h3>
-            <p class="text-gray-700">Skilled in using Node.js for building scalable network applications, server-side scripting, and developing backend services.</p>
-          </div>
-        </div>
+    </div>
+    <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <article class="reveal rounded-2xl border border-slate-200 p-6 hover:shadow-xl hover:-translate-y-1 transition"><p class="text-gold-600 text-2xl">01</p><h3 class="mt-3 font-bold text-navy text-lg">Applications web sur mesure</h3><p class="mt-2 text-sm">Conception et développement de plateformes Ruby on Rails / Vue.js : back-office, portails, outils métier.</p></article>
+      <article class="reveal rounded-2xl border border-slate-200 p-6 hover:shadow-xl hover:-translate-y-1 transition"><p class="text-gold-600 text-2xl">02</p><h3 class="mt-3 font-bold text-navy text-lg">APIs & intégrations</h3><p class="mt-2 text-sm">APIs REST, webhooks, intégrations tierces : opérateurs mobile money, PI-SPI, services externes.</p></article>
+      <article class="reveal rounded-2xl border border-slate-200 p-6 hover:shadow-xl hover:-translate-y-1 transition"><p class="text-gold-600 text-2xl">03</p><h3 class="mt-3 font-bold text-navy text-lg">Audit & architecture</h3><p class="mt-2 text-sm">Revue de code et d’architecture backend : performance SQL, fiabilité, sécurité, scalabilité.</p></article>
+      <article class="reveal rounded-2xl border border-slate-200 p-6 hover:shadow-xl hover:-translate-y-1 transition"><p class="text-gold-600 text-2xl">04</p><h3 class="mt-3 font-bold text-navy text-lg">Lead technique & formation</h3><p class="mt-2 text-sm">Renfort de lead, revues de code, montée en compétences de vos équipes sur Rails, APIs et SQL.</p></article>
+    </div>
+    <div class="reveal mt-10 rounded-2xl bg-slate-50 border border-slate-200 p-6 flex flex-wrap items-center justify-between gap-4">
+      <p class="text-sm"><b class="text-navy">Formats :</b> mission au forfait, régie (temps partiel ou plein), conseil ponctuel ou audit. Contactez-moi pour échanger sur le calendrier.</p>
+      <a href="#contact" class="px-5 py-2.5 rounded-xl bg-navy text-white font-semibold hover:bg-navy-700">Discuter de votre projet</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 bg-navy grid-bg text-white">
+  <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-start">
+    <div>
+      <p class="text-xs font-semibold tracking-[.2em] text-gold uppercase">Contact</p>
+      <h2 class="mt-2 text-3xl md:text-4xl font-extrabold">Un projet web, une mission ou un besoin de conseil ?</h2>
+      <p class="mt-4 text-slate-300">Application web, API, intégration de paiement, audit d’architecture ou renfort technique : décrivez-moi votre besoin, je reviens vers vous rapidement.</p>
+      <div class="mt-8 space-y-3">
+        <a href="mailto:awocarlos55@gmail.com" class="flex items-center gap-4 rounded-xl bg-white/5 border border-white/10 p-4 hover:bg-white/10"><span class="text-gold text-xl">✉</span><span>awocarlos55@gmail.com</span></a>
+        <a href="https://wa.me/22789811675" target="_blank" rel="noopener" class="flex items-center gap-4 rounded-xl bg-white/5 border border-white/10 p-4 hover:bg-white/10"><span class="text-gold text-xl">☎</span><span>+227 89 81 16 75 (WhatsApp)</span></a>
+        <a href="https://linkedin.com/in/carlos-awo/" target="_blank" rel="noopener" class="flex items-center gap-4 rounded-xl bg-white/5 border border-white/10 p-4 hover:bg-white/10"><i class="devicon-linkedin-plain text-gold text-xl"></i><span>linkedin.com/in/carlos-awo</span></a>
+        <p class="flex items-center gap-4 p-4 text-slate-400"><span class="text-gold text-xl">⌖</span>Niamey, Niger</p>
       </div>
-    </section>
-    
-    <section id="works" class="py-20">
-      <div class="container mx-auto">
-        <h2 class="text-4xl font-bold text-center mb-10">My Works</h2>
-        <div class="flex flex-wrap -mx-4">
-          <div class="w-full md:w-1/2 lg:w-1/3 px-4 mb-8">
-            <div class="bg-white shadow-md rounded-md overflow-hidden">
-              <img src="./images/projets/calculatrice.gif" alt="React logo" class="h-40 mx-auto pt-6">
-              <div class="p-6">
-                <h3 class="text-lg font-medium mb-4">Calculator</h3>
-                <p class="text-gray-600 mb-4">A mini calculator performing basic mathematical operations: addition, subtraction, division, multiplication.</p>
-                <a href="./projets/calculatrice/index.html" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md transition-colors duration-300">View Project</a>
-              </div>
-            </div>
-          </div>
-          <div class="w-full md:w-1/2 lg:w-1/3 px-4 mb-8">
-            <div class="bg-white shadow-md rounded-md overflow-hidden">
-              <img src="./images/projets/drawboxes.gif" alt="Vue logo" class="h-40 mx-auto pt-6">
-              <div class="p-6">
-                <h3 class="text-lg font-medium mb-4">DRAWBOXES</h3>
-                <p class="text-gray-600 mb-4">Game consisting of drawing by placing boxes, similar to object pixelation.</p>
-                <a href="./projets/draw_boxes/index.html" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md transition-colors duration-300">View Project</a>
-              </div>
-            </div>
-          </div>
-          <div class="w-full md:w-1/2 lg:w-1/3 px-4 mb-8">
-            <div class="bg-white shadow-md rounded-md overflow-hidden">
-              <img src="./images/projets/randomcolor.gif" alt="Node.js logo" class="h-40 mx-auto pt-6">
-              <div class="p-6">
-                <h3 class="text-lg font-medium mb-4">RANDOM COLOR</h3>
-                <p class="text-gray-600 mb-4">Displays a CSS color randomly.</p>
-                <a href="./projets/random_color/index.html" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md transition-colors duration-300">View Project</a>
-              </div>
-            </div>
-          </div>
-          <div class="w-full md:w-1/2 lg:w-1/3 px-4 mb-8">
-            <div class="bg-white shadow-md rounded-md overflow-hidden">
-              <img src="./images/projets/justenombre.gif" alt="Node.js logo" class="h-40 mx-auto pt-6">
-              <div class="p-6">
-                <h3 class="text-lg font-medium mb-4">JUST NUMBER</h3>
-                <p class="text-gray-600 mb-4">Guess a number between 0 and 30.</p>
-                <a href="./projets/juste_nombre/index.html" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md transition-colors duration-300">View Project</a>
-              </div>
-            </div>
-          </div>
-          <div class="w-full md:w-1/2 lg:w-1/3 px-4 mb-8">
-            <div class="bg-white shadow-md rounded-md overflow-hidden">
-              <img src="./images/projets/carousel.gif" alt="Node.js logo" class="h-40 mx-auto pt-6">
-              <div class="p-6">
-                <h3 class="text-lg font-medium mb-4">CAROUSEL</h3>
-                <p class="text-gray-600 mb-4">Manages content presentation by scrolling.</p>
-                <a href="./projets/carousel/index.html" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md transition-colors duration-300">View Project</a>
-              </div>
-            </div>
-          </div>
-          <div class="w-full md:w-1/2 lg:w-1/3 px-4 mb-8">
-            <div class="bg-white shadow-md rounded-md overflow-hidden">
-              <img src="./images/projets/chat.gif" alt="Node.js logo" class="h-40 mx-auto pt-6">
-              <div class="p-6">
-                <h3 class="text-lg font-medium mb-4">CHAT</h3>
-                <p class="text-gray-600 mb-4">Messaging interface allowing the sending of text messages from multiple users.</p>
-                <a href="./projets/chat/index.html" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md transition-colors duration-300">View Project</a>
-              </div>
-            </div>
-          </div>
-          <div class="w-full md:w-1/2 lg:w-1/3 px-4 mb-8">
-            <div class="bg-white shadow-md rounded-md overflow-hidden">
-              <img src="./images/projets/quizz.gif" alt="Node.js logo" class="h-40 mx-auto pt-6">
-              <div class="p-6">
-                <h3 class="text-lg font-medium mb-4">QUIZZ</h3>
-                <p class="text-gray-600 mb-4">Messaging interface allowing the sending of text messages from multiple users.</p>
-                <a href="./projets/quizz/index.html" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md transition-colors duration-300">View Project</a>
-              </div>
-            </div>
-          </div>
-          <div class="w-full md:w-1/2 lg:w-1/3 px-4 mb-8">
-            <div class="bg-white shadow-md rounded-md overflow-hidden">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="Node.js logo" class="h-40 mx-auto pt-6">
-              <div class="p-6">
-                <h3 class="text-lg font-medium mb-4">SHOPPING CART</h3>
-                <p class="text-gray-600 mb-4">Messaging interface allowing the sending of text messages from multiple users.</p>
-                <a href="./projets/e_commerce/index.html" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md transition-colors duration-300">View Project</a>
-              </div>
-            </div>
-          </div>
-          <!-- Add more work items as needed -->
-        </div>
+    </div>
+    <form class="rounded-2xl bg-white text-slate-700 p-7 shadow-2xl" onsubmit="return sendMail(event)">
+      <label class="block text-sm font-semibold text-navy">Nom<input id="fName" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold"></label>
+      <label class="block mt-4 text-sm font-semibold text-navy">E-mail<input id="fMail" type="email" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold"></label>
+      <label class="block mt-4 text-sm font-semibold text-navy">Message<textarea id="fMsg" rows="5" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold"></textarea></label>
+      <button class="mt-5 w-full py-3 rounded-xl bg-navy text-white font-semibold hover:bg-navy-700">Envoyer le message</button>
+      <p class="mt-3 text-xs text-slate-400 text-center">Précisez le contexte, le besoin et le délai. Ouvre votre messagerie avec le message pré-rempli.</p>
+    </form>
+  </div>
+</section>
+
+<!-- CV VIEWER -->
+<div id="cvModal" class="hidden fixed inset-0 z-[60] bg-navy-900/80 backdrop-blur-sm p-3 md:p-8" role="dialog" aria-modal="true" aria-label="CV de Carlos Awo" onclick="if(event.target===this)closeCV()">
+  <div class="mx-auto h-full max-w-4xl flex flex-col rounded-2xl overflow-hidden bg-white shadow-2xl">
+    <div class="flex items-center justify-between gap-3 px-4 py-3 bg-navy text-white">
+      <p class="font-semibold">CV · Carlos Awo</p>
+      <div class="flex items-center gap-2">
+        <a href="docs/CV_Carlos_Awo.pdf" download class="px-3 py-1.5 rounded-lg bg-gold text-navy text-sm font-semibold hover:bg-gold-600 hover:text-white">Télécharger</a>
+        <a href="docs/CV_Carlos_Awo.pdf" target="_blank" rel="noopener" class="hidden sm:inline-block px-3 py-1.5 rounded-lg border border-white/30 text-sm hover:bg-white/10">Nouvel onglet</a>
+        <button type="button" onclick="closeCV()" class="w-9 h-9 rounded-lg hover:bg-white/10 text-xl" aria-label="Fermer">✕</button>
       </div>
-    </section>
+    </div>
+    <iframe id="cvFrame" title="CV de Carlos Awo" class="flex-1 w-full bg-slate-100"></iframe>
+    <p class="md:hidden text-center text-xs text-slate-500 py-2 bg-white">Aperçu limité sur mobile ? <a href="docs/CV_Carlos_Awo.pdf" target="_blank" rel="noopener" class="text-navy font-semibold underline">Ouvrir le PDF</a></p>
+  </div>
+</div>
 
-    <section id="contact_me" class="bg-gray-100 py-10">
-      <div class="container mx-auto px-4">
-        <div class="max-w-xl mx-auto text-center">
-          <h2 class="text-3xl font-semibold mb-4">Contact Me</h2>
-          <p class="text-gray-600 mb-8">
-            Have a question or want to work together? Feel free to get in touch.
-          </p>
-        </div>
-    
-        <div class="max-w-md mx-auto">
-          <form 
-            action="https://formspree.io/f/xdawrqbl" 
-            method="POST" 
-            class="bg-white rounded-lg shadow-lg p-6"
-          >
-            <!-- Name -->
-            <div class="mb-4">
-              <label class="block text-gray-800 font-semibold mb-2">Name</label>
-              <input 
-                type="text" 
-                name="name"
-                class="w-full px-4 py-2 border border-gray-400 rounded-lg focus:border-blue-500 focus:outline-none" 
-                required
-              >
-            </div>
-    
-            <!-- Email -->
-            <div class="mb-4">
-              <label class="block text-gray-800 font-semibold mb-2">Email</label>
-              <input 
-                type="email" 
-                name="email"
-                class="w-full px-4 py-2 border border-gray-400 rounded-lg focus:border-blue-500 focus:outline-none" 
-                required
-              >
-            </div>
-    
-            <!-- Message -->
-            <div class="mb-4">
-              <label class="block text-gray-800 font-semibold mb-2">Message</label>
-              <textarea 
-                name="message"
-                rows="6"
-                class="w-full px-4 py-2 border border-gray-400 rounded-lg focus:border-blue-500 focus:outline-none" 
-                required
-              ></textarea>
-            </div>
-    
-            <!-- Redirect AFTER submit -->
-            <input 
-              type="hidden" 
-              name="_redirect" 
-              value="https://carlosawo.github.io/CarlosAwo/"
-            >
-    
-            <!-- Subject -->
-            <input type="hidden" name="_subject" value="New contact message">
-    
-            <!-- Anti-spam -->
-            <input type="text" name="_gotcha" style="display:none">
-    
-            <div class="text-center">
-              <button 
-                type="submit" 
-                class="bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 focus:outline-none"
-              >
-                Send Message
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
+<footer class="bg-navy-900 text-slate-400 text-sm">
+  <div class="max-w-6xl mx-auto px-5 py-8 flex flex-col md:flex-row gap-3 justify-between">
+    <p>© <span id="yr"></span> Carlos Awo · Lead Engineer Backend & Fullstack</p>
+    <p class="flex gap-5"><a href="https://github.com/CarlosAwo" class="hover:text-gold">GitHub</a><a href="https://linkedin.com/in/carlos-awo/" class="hover:text-gold">LinkedIn</a><a href="blog/index.html" class="hover:text-gold">Blog</a><a href="#top" class="hover:text-gold">Haut de page ↑</a></p>
+  </div>
+</footer>
 
-    <section class="bg-white py-10">
-      <div class="container mx-auto px-4">
-        <div class="max-w-xl mx-auto text-center">
-          <h2 class="text-3xl font-semibold mb-4">About Me</h2>
-          <p class="text-gray-600 mb-8">Here's a little bit about me and my experience.</p>
-        </div>
-        <div class="max-w-3xl mx-auto">
-          <p class="text-gray-700 leading-relaxed mb-8">
-            I'm a web developer with 5 years of experience building websites and web applications. I specialize in front-end development with a focus on clean, responsive design and user-friendly interfaces.
-          </p>
-          <p class="text-gray-700 leading-relaxed mb-8">
-            I have experience with a range of web technologies, including HTML, CSS, JavaScript, and popular frameworks like React and Vue. I'm also skilled in graphic design and have experience with Adobe Creative Suite.
-          </p>
-          <p class="text-gray-700 leading-relaxed mb-8">
-            When I'm not coding, you can usually find me hiking in the mountains or trying out new restaurants around town. I'm always looking for new challenges and opportunities to learn and grow as a developer.
-          </p>
-        </div>
-      </div>
-    </section>
-
-
-    <footer class="bg-gray-800 text-white py-6">
-      <div class="container mx-auto px-6">
-        <p class="text-center">Copyright &copy; <span id="current-year">2023</span>
-        Web Developer Portfolio | All rights reserved.</p>
-      </div>
-    </footer>
-
-    <script>
-      document.getElementById('current-year').textContent = new Date().getFullYear();
-
-      // Menu mobile (bouton hamburger)
-      const menuBtn = document.getElementById('menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      menuBtn.addEventListener('click', () => {
-        const isOpen = mobileMenu.classList.toggle('hidden') === false;
-        menuBtn.setAttribute('aria-expanded', isOpen);
-      });
-      // Referme le menu quand on clique sur un lien
-      mobileMenu.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          if (window.innerWidth < 768) {
-            mobileMenu.classList.add('hidden');
-            menuBtn.setAttribute('aria-expanded', 'false');
-          }
-        });
-      });
-    </script>
-  </body>
+<script>
+const PROJECTS=[
+ {t:"Plateforme de subventions agricoles",tag:"Banque mondiale · En cours",d:"Gestion de subventions adossées à des crédits bancaires pour financer les PME agricoles. Workflow en 14 étapes entre promoteurs, banques, organismes publics et bailleur.",p:["Pré-screening automatisé (9 + 12 critères)","Machine à états et contrôle d’accès par rôle","Notifications e-mail et SMS traçables"],s:["Rails 8","PostgreSQL","Pundit"]},
+ {t:"Plateforme gouvernementale de paiement",tag:"Recettes publiques · 2025 – 2026",d:"Couche API Gateway centralisant les échanges avec les opérateurs de paiement mobile pour l’encaissement de recettes publiques.",p:["Services de paiement mobile et STA","Intégration de providers mobile money","Mode sandbox jusqu’à la production"],s:["Rails","API Gateway","Sidekiq"]},
+ {t:"I-Money",tag:"Multi-services · 2025 – Aujourd’hui",d:"Plateforme de paiements, transferts, factures et abonnements pour des milliers d’utilisateurs actifs.",p:["−40 % de temps d’intégration partenaires","Réconciliation des soldes et détection de fraude","Feature flags et déploiements progressifs"],s:["Rails","PostgreSQL","Webhooks"]},
+ {t:"I-Pay Money",tag:"B2B · 2024 – 2025",d:"Plateforme B2B de transferts pour ONG et entreprises, avec paiements par lien et QR code.",p:["Traitement SQL ramené de 45 s à 15 s","Device tracking, protection anti-énumération","5 développeurs juniors encadrés"],s:["Rails","PostgreSQL","Redis"]},
+ {t:"Cash Transfert",tag:"Paiements de masse · 2023 – 2024",d:"Transferts B2B et paiements de masse pour ONG et entreprises, intégrés aux sites e-commerce clients.",p:["Contribution à la certification PCI DSS","Retries, dead letter queues, idempotence","Extensions WooCommerce, dashboards Metabase"],s:["Rails","JavaScript","Metabase"]},
+ {t:"iFUTUR Boost",tag:"Formation · 2025",d:"Programme professionnalisant de 6 mois avec Swisscontact (projet Gwani / PEEJ) : 14 jeunes formés au développement web et mobile.",p:["Modules back-end Ruby on Rails","APIs REST et bases de données / SQL","Pédagogie par projets"],s:["Ruby on Rails","SQL","REST"]}
+];
+document.getElementById('projectGrid').innerHTML=PROJECTS.map(p=>`<article class="reveal rounded-2xl bg-white border border-slate-200 p-7 hover:shadow-xl hover:-translate-y-1 transition flex flex-col">
+ <p class="text-xs font-semibold text-gold-600">${p.tag}</p><h3 class="mt-1 text-xl font-bold text-navy">${p.t}</h3><p class="mt-3 text-sm">${p.d}</p>
+ <ul class="mt-4 space-y-1.5 text-sm">${p.p.map(x=>`<li class="flex gap-2"><span class="text-gold-600">›</span>${x}</li>`).join('')}</ul>
+ <div class="mt-auto pt-5 flex flex-wrap gap-2">${p.s.map(x=>`<span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-navy">${x}</span>`).join('')}</div></article>`).join('');
+const STACK=[["Ruby","devicon-ruby-plain colored"],["Rails","devicon-rails-plain colored"],["PostgreSQL","devicon-postgresql-plain colored"],["Redis","devicon-redis-plain colored"],["MySQL","devicon-mysql-plain colored"],["JavaScript","devicon-javascript-plain colored"],["Vue.js","devicon-vuejs-plain colored"],["Node.js","devicon-nodejs-plain colored"],["PHP","devicon-php-plain colored"],["Heroku","devicon-heroku-original colored"],["Git","devicon-git-plain colored"],["Tailwind","devicon-tailwindcss-original colored"]];
+document.getElementById('stackGrid').innerHTML=STACK.map(s=>`<div class="reveal rounded-2xl bg-white border border-slate-200 p-5 text-center hover:shadow-lg transition"><i class="${s[1]} text-4xl"></i><p class="mt-2 text-sm font-medium text-navy">${s[0]}</p></div>`).join('');
+// nav style on scroll
+const nav=document.querySelector('[data-nav]');
+const onScroll=()=>{const s=window.scrollY>40;nav.classList.toggle('bg-navy/95',s);nav.classList.toggle('backdrop-blur',s);nav.classList.toggle('shadow-lg',s)};
+window.addEventListener('scroll',onScroll);onScroll();
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.querySelectorAll('#mnav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mnav').classList.add('hidden')));
+function openCV(){const f=document.getElementById('cvFrame');if(!f.src)f.src='docs/CV_Carlos_Awo.pdf#view=FitH';document.getElementById('cvModal').classList.remove('hidden');document.body.style.overflow='hidden';}
+function closeCV(){document.getElementById('cvModal').classList.add('hidden');document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCV();});
+function sendMail(e){e.preventDefault();const n=fName.value,m=fMail.value,t=fMsg.value;
+ location.href=`mailto:awocarlos55@gmail.com?subject=${encodeURIComponent('Mission / conseil – '+n)}&body=${encodeURIComponent(t+'\n\n'+n+' – '+m)}`;return false;}
+</script>
+</body>
 </html>
-
-
-

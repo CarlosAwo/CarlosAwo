@@ -4,57 +4,63 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Pourquoi PI-SPI ? (2/30) || Blog || Awo Carlos</title>
-
-  <meta name="description" content="Avant de regarder comment PI-SPI fonctionne, comprendre pourquoi il existe : la fragmentation des paiements dans l'UEMOA, ce que ça change pour l'inclusion financière, et pourquoi la BCEAO l'impose.">
-  <meta name="keywords" content="PISPI, BCEAO, Fintech, UEMOA, Paiement Instantané, interopérabilité, inclusion financière">
-  <meta name="author" content="Awo Carlos, awo-carlos.dev, awocarlos55@gmail.com">
-  <meta name="robots" content="index, follow" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pourquoi PI-SPI ? (2/30) · Blog · Carlos Awo</title>
+<meta name="description" content="Avant de regarder comment PI-SPI fonctionne, comprendre pourquoi il existe : la fragmentation des paiements dans l'UEMOA, ce que ça change pour l'inclusion financière, et pourquoi la BCEAO l'impose.">
+<meta name="keywords" content="PISPI, BCEAO, Fintech, UEMOA, Paiement Instantané, interopérabilité, inclusion financière">
+<meta name="author" content="Carlos Awo">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230F2A3D'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='%23D9925F' font-family='Arial' font-weight='700'>CA</text></svg>">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{navy:{DEFAULT:'#0F2A3D',900:'#0A1D2B',800:'#0F2A3D',700:'#17384F',600:'#1F4761'},gold:{DEFAULT:'#D9925F',600:'#B87333',100:'#F7E7DA'},mist:'#9E9EA0'},fontFamily:{sans:['Inter','system-ui','sans-serif']}}}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  .grid-bg{background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px}
+</style>
 </head>
 
-<body class="bg-gray-100">
+<body class="bg-white text-slate-700 antialiased">
 
   <!-- Navigation -->
-  <nav class="bg-white shadow-lg">
-    <div class="container mx-auto px-6 py-3 md:flex md:justify-between md:items-center">
-      <div class="flex items-center justify-between">
-        <a href="../index.html" class="text-xl font-semibold text-gray-700">Blog</a>
-        <button id="menu-btn" class="md:hidden rounded-lg focus:outline-none focus:shadow-outline-gray" aria-label="Toggle Menu" aria-expanded="false">
-          <svg fill="currentColor" viewBox="0 0 20 20" class="w-6 h-6">
-            <path d="M0,20 h20 v-2.5 h-20 v2.5Z M0,11 h20 v-2.5 h-20 v2.5Z M0,2.5 h20 v-2.5 h-20 v2.5Z" />
-          </svg>
-        </button>
-      </div>
-      <div id="mobile-menu" class="md:flex md:items-center md:mt-0 hidden">
-        <a href="../index.html" class="block mt-4 md:inline-block md:mt-0 md:ml-6 text-gray-700 hover:text-gray-900 transition-colors duration-300">Home</a>
-        <a href="../index.html#works" class="block mt-4 md:inline-block md:mt-0 md:ml-6 text-gray-700 hover:text-gray-900 transition-colors duration-300">Works</a>
-        <a href="../index.html#skills" class="block mt-4 md:inline-block md:mt-0 md:ml-6 text-gray-700 hover:text-gray-900 transition-colors duration-300">Skills</a>
-        <a href="./index.html" class="block mt-4 md:inline-block md:mt-0 md:ml-6 text-gray-900 font-semibold transition-colors duration-300">Blog</a>
-      </div>
+<header class="fixed inset-x-0 top-0 z-50 bg-navy/95 backdrop-blur shadow-lg">
+  <nav class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a href="../index.html" class="flex items-center gap-2 font-bold text-white">
+      <span class="w-9 h-9 rounded-lg bg-gold/15 border border-gold/40 grid place-items-center text-gold text-sm">CA</span>
+      <span>Carlos Awo</span>
+    </a>
+    <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+      <a href="../index.html#expertise" class="hover:text-gold">Expertise</a>
+      <a href="../index.html#projets" class="hover:text-gold">Projets</a>
+      <a href="../index.html#parcours" class="hover:text-gold">Parcours</a>
+      <a href="../index.html#stack" class="hover:text-gold">Stack</a>
+      <a href="../index.html#freelance" class="hover:text-gold">Freelance</a>
+      <a href="./index.html" class="text-gold font-semibold">Blog</a>
+      <a href="../index.html#contact" class="px-4 py-2 rounded-lg bg-gold text-navy font-semibold hover:bg-gold-600 hover:text-white">Me contacter</a>
     </div>
+    <button id="menu-btn" class="md:hidden text-white p-2" aria-label="Ouvrir le menu" aria-expanded="false">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </nav>
+  <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-t border-white/10 px-5 py-4 space-y-3 text-slate-200">
+    <a href="../index.html#expertise" class="block">Expertise</a><a href="../index.html#projets" class="block">Projets</a><a href="../index.html#parcours" class="block">Parcours</a><a href="../index.html#stack" class="block">Stack</a><a href="../index.html#freelance" class="block">Freelance</a><a href="./index.html" class="block text-gold font-semibold">Blog</a><a href="../index.html#contact" class="block text-gold font-semibold">Me contacter</a>
+  </div>
+</header>
 
   <!-- Article -->
-  <article class="container mx-auto px-4 py-12 max-w-3xl">
+  <article class="container mx-auto px-4 pt-28 pb-16 max-w-3xl">
 
     <!-- Fil d'Ariane -->
-    <a href="./index.html" class="inline-flex items-center text-blue-500 hover:text-blue-600 font-semibold mb-6">← Retour au blog</a>
+    <a href="./index.html" class="inline-flex items-center text-gold-600 hover:text-navy font-semibold mb-6">← Retour au blog</a>
 
     <!-- En-tête article -->
     <header class="mb-10">
-      <span class="text-sm text-blue-500 font-semibold">Fintech · PI-SPI (BCEAO)</span>
-      <h1 class="text-4xl font-bold text-gray-800 mt-2 mb-4">Pourquoi PI-SPI ? <span class="text-gray-400 text-2xl align-middle">(2/30)</span></h1>
-      <div class="flex items-center text-sm text-gray-500">
+      <span class="text-sm text-gold-600 font-semibold">Fintech · PI-SPI (BCEAO)</span>
+      <h1 class="text-4xl font-bold text-navy mt-2 mb-4">Pourquoi PI-SPI ? <span class="text-slate-400 text-2xl align-middle">(2/30)</span></h1>
+      <div class="flex items-center text-sm text-slate-500">
         <span>Par Carlos Awo</span>
         <span class="mx-2">·</span>
         <time datetime="2026-07-24">24 juillet 2026</time>
@@ -64,16 +70,16 @@
     </header>
 
     <!-- Image de couverture -->
-    <img src="./images/pourquoi-pi-spi.png" alt="Pourquoi PI-SPI ? — Résoudre la fragmentation des paiements dans l'UEMOA" class="w-full rounded-lg shadow-md mb-10">
+    <img src="./images/pourquoi-pi-spi.png" alt="Pourquoi PI-SPI ? — Résoudre la fragmentation des paiements dans l'UEMOA" class="w-full rounded-2xl border border-slate-200 mb-10">
 
 
     <!-- Corps de l'article -->
-    <div class="space-y-5 text-gray-700 leading-relaxed text-lg">
+    <div class="space-y-5 text-slate-700 leading-relaxed text-lg">
       <p>
         Il y a un réflexe que j'ai à chaque fois que j'étudie une nouvelle solution : avant de regarder <em>comment</em> elle fonctionne, je cherche à comprendre <strong>pourquoi</strong> elle existe.
       </p>
 
-      <h2 class="text-2xl font-bold text-gray-800 pt-6">Quelle problématique vient-il résoudre ?</h2>
+      <h2 class="text-2xl font-bold text-navy pt-6">Quelle problématique vient-il résoudre ?</h2>
       <p>
         Avant PI-SPI, l'écosystème des paiements numériques de l'UEMOA restait <strong>fragmenté</strong> : chaque prestataire fonctionnait en vase clos, sans interconnexion avec les autres. Résultat concret : des frais élevés et peu transparents, une exposition aux erreurs et à la fraude, une acceptation limitée des paiements digitaux par les commerçants, et une expérience utilisateur qui variait d'un prestataire à l'autre.
       </p>
@@ -93,7 +99,7 @@
         Conséquence directe : la majorité des transactions se faisaient encore en espèces, malgré la progression des services financiers numériques dans la région.
       </p>
 
-      <h2 class="text-2xl font-bold text-gray-800 pt-6">Est-ce que ce genre de solution existe ailleurs ?</h2>
+      <h2 class="text-2xl font-bold text-navy pt-6">Est-ce que ce genre de solution existe ailleurs ?</h2>
       <p>
         Oui. Plusieurs banques centrales ont construit leur propre infrastructure de paiement instantané interopérable : <strong>Pix</strong> au Brésil (2020), <strong>UPI</strong> en Inde, <strong>FedNow</strong> aux États-Unis, <strong>SEPA Instant</strong> en Europe. PI-SPI s'inscrit dans cette même dynamique mondiale.
       </p>
@@ -101,7 +107,7 @@
         Ce qui distingue PI-SPI, c'est le <strong>périmètre</strong> : dès le départ, la plateforme intègre non seulement les banques, mais aussi les émetteurs de monnaie électronique, les institutions de microfinance et les établissements de paiement. Dans une région où le mobile money et la microfinance pèsent autant — voire plus — que le système bancaire classique, ce choix n'est pas un détail.
       </p>
 
-      <h2 class="text-2xl font-bold text-gray-800 pt-6">Pourquoi la BCEAO veut l'imposer ?</h2>
+      <h2 class="text-2xl font-bold text-navy pt-6">Pourquoi la BCEAO veut l'imposer ?</h2>
       <p>
         Parce que l'<strong>inclusion financière</strong> est un objectif stratégique assumé : la BCEAO vise au moins <strong>90 % de la population adulte</strong> de l'UEMOA à l'horizon 2030. Une infrastructure interopérable et gratuite pour les particuliers au niveau national est un levier direct vers cet objectif — pas juste une amélioration technique.
       </p>
@@ -114,27 +120,27 @@
     </div>
 
     <!-- Glossaire -->
-    <section class="mt-12 bg-white rounded-lg shadow-md p-6">
-      <h2 class="text-xl font-bold text-gray-800 mb-4">Glossaire</h2>
-      <dl class="space-y-4 text-gray-700">
+    <section class="mt-12 bg-white rounded-2xl border border-slate-200 p-6">
+      <h2 class="text-xl font-bold text-navy mb-4">Glossaire</h2>
+      <dl class="space-y-4 text-slate-700">
         <div>
-          <dt class="font-semibold text-gray-800">Fragmentation des paiements</dt>
+          <dt class="font-semibold text-navy">Fragmentation des paiements</dt>
           <dd>Situation où les systèmes de paiement des différents prestataires ne communiquent pas entre eux, obligeant l'utilisateur à rester dans l'écosystème de son propre fournisseur.</dd>
         </div>
         <div>
-          <dt class="font-semibold text-gray-800">Interopérabilité</dt>
+          <dt class="font-semibold text-navy">Interopérabilité</dt>
           <dd>Capacité de systèmes ou de services distincts, appartenant à des prestataires différents, à échanger et à traiter des opérations entre eux comme s'ils faisaient partie d'un même réseau — sans que l'utilisateur ait besoin de connaître ni de gérer cette différence.</dd>
         </div>
         <div>
-          <dt class="font-semibold text-gray-800">Inclusion financière</dt>
+          <dt class="font-semibold text-navy">Inclusion financière</dt>
           <dd>Accès effectif d'une population aux services financiers de base (compte, paiement, épargne, crédit) et leur utilisation réelle au quotidien.</dd>
         </div>
         <div>
-          <dt class="font-semibold text-gray-800">Pix</dt>
+          <dt class="font-semibold text-navy">Pix</dt>
           <dd>Système de paiement instantané interopérable de la banque centrale du Brésil, lancé en 2020, rendu obligatoire pour les institutions financières comptant plus de 500 000 comptes actifs.</dd>
         </div>
         <div>
-          <dt class="font-semibold text-gray-800">UPI (Unified Payments Interface)</dt>
+          <dt class="font-semibold text-navy">UPI (Unified Payments Interface)</dt>
           <dd>Infrastructure de paiement instantané interopérable développée par le régulateur des paiements indien (NPCI).</dd>
         </div>
       </dl>
@@ -142,58 +148,49 @@
 
     <!-- Sources -->
     <section class="mt-8">
-      <h2 class="text-xl font-bold text-gray-800 mb-3">Sources</h2>
-      <ul class="list-disc list-inside space-y-2 text-gray-700">
-        <li>Page « À propos » PI-SPI (BCEAO) — <a href="https://pispi.bceao.int/propos" class="text-blue-500 hover:text-blue-600 break-words">pispi.bceao.int/propos</a></li>
-        <li>Lancement officiel de PI-SPI, BCEAO — <a href="https://www.bceao.int/fr/content/lancement-officiel-de-la-plateforme-interoperable-du-systeme-de-paiement-instantane-pi-spi" class="text-blue-500 hover:text-blue-600 break-words">bceao.int — lancement officiel de PI-SPI</a></li>
-        <li>Comparatif systèmes de paiement instantané (Wero, UPI, Pix, Visa) — <a href="https://mybusinessfuture.com/fr/wero-upi-pix-chaque-grande-economie-construit-son-propre-systeme-de-paiement-et/" class="text-blue-500 hover:text-blue-600 break-words">mybusinessfuture.com</a></li>
-        <li>iPay Money (Ifutur) — <a href="https://i-pay.money/" class="text-blue-500 hover:text-blue-600 break-words">i-pay.money</a></li>
-        <li>Ifutur — <a href="https://i-futur.com/" class="text-blue-500 hover:text-blue-600 break-words">i-futur.com</a></li>
-        <li>NITA x Banque Atlantique Niger, interopérabilité bancaire — <a href="https://www.agenceecofin.com/actualites-finance/2906-139687-niger-banque-atlantique-et-nita-renforcent-l-interoperabilite-entre-services-bancaires-et-paiement-mobile" class="text-blue-500 hover:text-blue-600 break-words">agenceecofin.com</a></li>
+      <h2 class="text-xl font-bold text-navy mb-3">Sources</h2>
+      <ul class="list-disc list-inside space-y-2 text-slate-700">
+        <li>Page « À propos » PI-SPI (BCEAO) — <a href="https://pispi.bceao.int/propos" class="text-gold-600 hover:text-navy break-words">pispi.bceao.int/propos</a></li>
+        <li>Lancement officiel de PI-SPI, BCEAO — <a href="https://www.bceao.int/fr/content/lancement-officiel-de-la-plateforme-interoperable-du-systeme-de-paiement-instantane-pi-spi" class="text-gold-600 hover:text-navy break-words">bceao.int — lancement officiel de PI-SPI</a></li>
+        <li>Comparatif systèmes de paiement instantané (Wero, UPI, Pix, Visa) — <a href="https://mybusinessfuture.com/fr/wero-upi-pix-chaque-grande-economie-construit-son-propre-systeme-de-paiement-et/" class="text-gold-600 hover:text-navy break-words">mybusinessfuture.com</a></li>
+        <li>iPay Money (Ifutur) — <a href="https://i-pay.money/" class="text-gold-600 hover:text-navy break-words">i-pay.money</a></li>
+        <li>Ifutur — <a href="https://i-futur.com/" class="text-gold-600 hover:text-navy break-words">i-futur.com</a></li>
+        <li>NITA x Banque Atlantique Niger, interopérabilité bancaire — <a href="https://www.agenceecofin.com/actualites-finance/2906-139687-niger-banque-atlantique-et-nita-renforcent-l-interoperabilite-entre-services-bancaires-et-paiement-mobile" class="text-gold-600 hover:text-navy break-words">agenceecofin.com</a></li>
       </ul>
     </section>
 
     <!-- Tags -->
     <div class="mt-8 flex flex-wrap gap-2">
-      <span class="bg-gray-200 text-gray-700 text-sm px-3 py-1 rounded-full">#PISPI</span>
-      <span class="bg-gray-200 text-gray-700 text-sm px-3 py-1 rounded-full">#BCEAO</span>
-      <span class="bg-gray-200 text-gray-700 text-sm px-3 py-1 rounded-full">#Fintech</span>
-      <span class="bg-gray-200 text-gray-700 text-sm px-3 py-1 rounded-full">#UEMOA</span>
-      <span class="bg-gray-200 text-gray-700 text-sm px-3 py-1 rounded-full">#PaiementInstantané</span>
+      <span class="bg-slate-100 text-navy text-sm px-3 py-1 rounded-full">#PISPI</span>
+      <span class="bg-slate-100 text-navy text-sm px-3 py-1 rounded-full">#BCEAO</span>
+      <span class="bg-slate-100 text-navy text-sm px-3 py-1 rounded-full">#Fintech</span>
+      <span class="bg-slate-100 text-navy text-sm px-3 py-1 rounded-full">#UEMOA</span>
+      <span class="bg-slate-100 text-navy text-sm px-3 py-1 rounded-full">#PaiementInstantané</span>
     </div>
 
     <!-- Pied de page article -->
-    <div class="mt-12 pt-6 border-t border-gray-300">
-      <a href="./index.html" class="inline-flex items-center text-blue-500 hover:text-blue-600 font-semibold">← Retour au blog</a>
+    <div class="mt-12 pt-6 border-t border-slate-200">
+      <a href="./index.html" class="inline-flex items-center text-gold-600 hover:text-navy font-semibold">← Retour au blog</a>
     </div>
 
   </article>
 
-  <footer class="bg-gray-800 text-white py-6">
-    <div class="container mx-auto px-6">
-      <p class="text-center">Copyright &copy; <span id="current-year">2023</span>
-      Web Developer Portfolio | All rights reserved.</p>
-    </div>
-  </footer>
+  <footer class="bg-navy-900 text-slate-400 text-sm">
+  <div class="max-w-6xl mx-auto px-5 py-8 flex flex-col md:flex-row gap-3 justify-between">
+    <p>© <span id="current-year"></span> Carlos Awo · Lead Engineer Backend &amp; Fullstack</p>
+    <p class="flex gap-5"><a href="https://github.com/CarlosAwo" class="hover:text-gold">GitHub</a><a href="https://linkedin.com/in/carlos-awo/" class="hover:text-gold">LinkedIn</a><a href="./index.html" class="hover:text-gold">Blog</a><a href="../index.html" class="hover:text-gold">Portfolio</a></p>
+  </div>
+</footer>
 
   <script>
-    document.getElementById('current-year').textContent = new Date().getFullYear();
-
-    // Menu mobile (bouton hamburger)
-    const menuBtn = document.getElementById('menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    menuBtn.addEventListener('click', () => {
-      const isOpen = mobileMenu.classList.toggle('hidden') === false;
-      menuBtn.setAttribute('aria-expanded', isOpen);
-    });
-    mobileMenu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        if (window.innerWidth < 768) {
-          mobileMenu.classList.add('hidden');
-          menuBtn.setAttribute('aria-expanded', 'false');
-        }
-      });
-    });
-  </script>
+  document.getElementById('current-year').textContent = new Date().getFullYear();
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+</script>
 </body>
 </html>
