@@ -61,3 +61,6 @@
   });
   hero.addEventListener('mouseleave',function(){t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')});
 })();
+
+/* Reveal aléatoire de la photo du hero */
+(function(){var i=document.querySelector('.photo-ring img');if(!i)return;var ids=[1, 2, 3, 4, 43, 44, 45, 46, 77, 82, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100];i.classList.add('rv-'+ids[Math.floor(Math.random()*ids.length)]);})();
