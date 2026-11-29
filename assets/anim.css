@@ -85,3 +85,79 @@ main article.overflow-hidden{overflow:hidden}
 .rv-wait{opacity:0}
 .photo-ring::before{animation:photo-ring-in .9s ease-out 1.1s both,photo-ring 5s ease-in-out 2s infinite}
 @media (prefers-reduced-motion:reduce){.photo-ring img{animation:none!important}}
+
+/* ===== Ambiance « vivante » : mouvements permanents et discrets (hero), sans scroll ===== */
+@keyframes amb-drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,-40px) scale(1.15)}}
+@keyframes amb-shine{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes amb-dot{0%{box-shadow:0 0 0 0 rgba(217,146,95,.6)}70%,100%{box-shadow:0 0 0 8px rgba(217,146,95,0)}}
+@keyframes amb-sweep{0%,60%{transform:translateX(-130%) skewX(-20deg)}100%{transform:translateX(330%) skewX(-20deg)}}
+@keyframes amb-rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.7}85%{opacity:.5}100%{transform:translateY(-70vh) scale(1.1);opacity:0}}
+@keyframes amb-orbit{to{transform:rotate(360deg)}}
+
+/* grille de fond qui défile lentement */
+/* second halo qui dérive */
+.amb-blob{position:absolute;left:-8rem;bottom:-6rem;width:24rem;height:24rem;border-radius:9999px;background:rgba(217,146,95,.09);filter:blur(64px);animation:amb-drift 14s ease-in-out infinite;pointer-events:none}
+/* reflet qui traverse le mot en cuivre du titre */
+h1>span.text-gold{background:linear-gradient(100deg,#D9925F 30%,#FBE9D9 50%,#D9925F 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:amb-shine 5s linear infinite}
+/* pastille « disponible » qui pulse */
+a[href="#freelance"].rounded-full::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:9999px;background:#D9925F;animation:amb-dot 2s ease-out infinite}
+/* reflet périodique sur le bouton principal */
+a.bg-gold.rounded-xl{position:relative;overflow:hidden}
+a.bg-gold.rounded-xl::after{content:"";position:absolute;inset:0 auto 0 0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:amb-sweep 3.6s ease-in-out infinite;pointer-events:none}
+/* la photo flotte doucement + point lumineux qui orbite autour de l'anneau */
+.photo-ring{animation:anim-float 7s ease-in-out infinite}
+.photo-ring::after{content:"";position:absolute;inset:-14px;border-radius:9999px;pointer-events:none;background:radial-gradient(circle 6px at 50% 1px,#F3B183 0,#D9925F 45%,rgba(217,146,95,0) 100%) no-repeat;filter:drop-shadow(0 0 6px rgba(217,146,95,.9));animation:amb-orbit 9s linear infinite}
+/* particules qui montent dans le hero (créées par anim.js) */
+.amb-p{position:absolute;bottom:-10px;border-radius:9999px;background:#D9925F;pointer-events:none;animation:amb-rise linear infinite}
+@media (prefers-reduced-motion:reduce){
+  .amb-blob,h1>span.text-gold,a.bg-gold.rounded-xl::after,.photo-ring,.photo-ring::after,.amb-p,a[href="#freelance"].rounded-full::before{animation:none!important}
+  .amb-p{display:none}
+  h1>span.text-gold{-webkit-text-fill-color:currentColor;color:#D9925F;background:none}
+}
+
+/* ===== Ambiance vivante : tout le site ===== */
+@keyframes amb-bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes amb-ken{0%{scale:1;translate:0 0}100%{scale:1.08;translate:-1.5% -1.5%}}
+@keyframes amb-glow{0%,100%{box-shadow:0 0 0 0 rgba(217,146,95,0)}50%{box-shadow:0 0 18px 2px rgba(217,146,95,.35)}}
+@keyframes amb-wiggle{0%,86%,100%{rotate:0deg}90%{rotate:-8deg}94%{rotate:8deg}97%{rotate:-4deg}}
+@keyframes amb-tick{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes amb-slide{from{background-position:0 0}to{background-position:200% 0}}
+@keyframes amb-blob-l{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-80px,50px) scale(1.2)}}
+
+/* sections sombres : halos + particules (créés par anim.js) */
+section.grid-bg{position:relative;overflow:hidden}
+section.grid-bg>*:not(.amb-blob):not(.amb-p):not(.absolute){position:relative;z-index:1}
+.amb-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+body.grid-bg>*{position:relative;z-index:1}
+body.grid-bg>.amb-layer{position:fixed;z-index:0}
+.amb-blob.b2{left:auto;right:-8rem;top:-6rem;bottom:auto;animation-name:amb-blob-l;animation-duration:17s}
+
+/* sections claires : halo cuivre qui dérive en arrière-plan */
+section.bg-slate-50{position:relative;overflow:hidden}
+section.bg-slate-50>*{position:relative;z-index:1}
+section.bg-slate-50::before{content:"";position:absolute;z-index:0;top:-8rem;left:-6rem;width:26rem;height:26rem;border-radius:9999px;background:radial-gradient(circle,rgba(217,146,95,.16),transparent 65%);animation:amb-drift 16s ease-in-out infinite;pointer-events:none}
+section.bg-slate-50::after{content:"";position:absolute;z-index:0;bottom:-8rem;right:-6rem;width:24rem;height:24rem;border-radius:9999px;background:radial-gradient(circle,rgba(15,40,68,.07),transparent 65%);animation:amb-blob-l 19s ease-in-out infinite;pointer-events:none}
+
+/* cartes : légère lévitation décalée (propriété `translate`, sans conflit avec reveal/hover) */
+section .rounded-2xl.border.border-slate-200,main article,section .rounded-2xl.bg-white\/5{animation:amb-bob 6s ease-in-out infinite}
+.rounded-2xl.border.border-slate-200:nth-child(2n),main article:nth-child(2n),.rounded-2xl.bg-white\/5:nth-child(2n){animation-delay:-1.5s}
+.rounded-2xl.border.border-slate-200:nth-child(3n),main article:nth-child(3n),.rounded-2xl.bg-white\/5:nth-child(3n){animation-delay:-3s}
+.rounded-2xl.border.border-slate-200:nth-child(4n),main article:nth-child(4n),.rounded-2xl.bg-white\/5:nth-child(4n){animation-delay:-4.5s}
+/* pastilles d'icônes : halo cuivre qui respire */
+.w-12.h-12.rounded-xl{animation:amb-glow 4s ease-in-out infinite}
+.grid>*:nth-child(2n) .w-12.h-12.rounded-xl{animation-delay:-2s}
+/* logos techno : petit coup de tête de temps en temps */
+i[class^="devicon-"],i[class*=" devicon-"]{display:inline-block;animation:amb-wiggle 7s ease-in-out infinite}
+.grid>*:nth-child(2n) i[class*="devicon-"]{animation-delay:-2.3s}
+.grid>*:nth-child(3n) i[class*="devicon-"]{animation-delay:-4.6s}
+/* images d'articles / de couverture : lent zoom (effet Ken Burns) */
+main article.overflow-hidden img.object-cover{animation:amb-ken 14s ease-in-out infinite alternate}
+/* barre dorée qui coule au-dessus du footer */
+footer{position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#D9925F,#F7E7DA,#D9925F,transparent);background-size:200% 100%;animation:amb-slide 6s linear infinite}
+/* liens de nav : le point de la langue active respire */
+[data-lang][aria-current]{animation:amb-tick 3s ease-in-out infinite}
+
+@media (prefers-reduced-motion:reduce){
+  section.bg-slate-50::before,section.bg-slate-50::after,section .rounded-2xl.border.border-slate-200,main article,section .rounded-2xl.bg-white\/5,.w-12.h-12.rounded-xl,i[class*="devicon-"],main article.overflow-hidden img.object-cover,footer::before,[data-lang][aria-current],.amb-blob.b2{animation:none!important}
+}

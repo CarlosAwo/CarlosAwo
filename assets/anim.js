@@ -75,3 +75,24 @@
   },{threshold:.45});
   io.observe(i);
 })();
+
+// 6. Ambiance vivante : halos + particules dans toutes les zones sombres (hero, contact, en-têtes, pages d'erreur)
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var zones=[].slice.call(document.querySelectorAll('section.grid-bg'));
+  if(document.body.classList.contains('grid-bg')){
+    var layer=document.createElement('div');layer.className='amb-layer';layer.setAttribute('aria-hidden','true');
+    document.body.insertBefore(layer,document.body.firstChild);zones.push(layer);
+  }
+  zones.forEach(function(z,k){
+    var big=k===0&&z.tagName==='SECTION';
+    ['amb-blob','amb-blob b2'].forEach(function(c){var b=document.createElement('div');b.className=c;b.setAttribute('aria-hidden','true');z.insertBefore(b,z.firstChild)});
+    var n=(innerWidth<640?6:10)+(big?4:0);
+    for(var i=0;i<n;i++){
+      var p=document.createElement('span');p.className='amb-p';p.setAttribute('aria-hidden','true');
+      var s=2+Math.random()*3;
+      p.style.cssText='left:'+(Math.random()*100).toFixed(1)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(9+Math.random()*10).toFixed(1)+'s;animation-delay:-'+(Math.random()*14).toFixed(1)+'s';
+      z.appendChild(p);
+    }
+  });
+})();
