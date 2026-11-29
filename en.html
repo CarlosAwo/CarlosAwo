@@ -49,12 +49,12 @@ tailwind.config={theme:{extend:{colors:{navy:{DEFAULT:'#0F2A3D',900:'#0A1D2B',80
       <a href="#contact" class="px-4 py-2 rounded-lg bg-gold text-navy font-semibold hover:bg-gold-600 hover:text-white">Contact me</a>
       <div class="inline-flex rounded-full border border-white/25 text-xs font-semibold overflow-hidden" role="group" aria-label="Language"><a href="index.html" hreflang="fr" data-lang="fr" class="px-2.5 py-1 text-slate-300 hover:bg-white/10">FR</a><a href="en.html" hreflang="en" data-lang="en" class="px-2.5 py-1 bg-gold text-navy">EN</a></div>
     </div>
-    <button class="md:hidden text-white p-2" aria-label="Open menu" onclick="document.getElementById('mnav').classList.toggle('hidden')" data-burger>
+    <div class="md:hidden flex items-center gap-1"><div class="inline-flex rounded-full border border-gold/60 text-sm font-semibold overflow-hidden" role="group" aria-label="Language"><a href="index.html" hreflang="fr" data-lang="fr" class="px-3 py-1.5 text-slate-300 hover:bg-white/10">FR</a><a href="en.html" hreflang="en" data-lang="en" class="px-3 py-1.5 bg-gold text-navy">EN</a></div><button class="md:hidden text-white p-2" aria-label="Open menu" onclick="document.getElementById('mnav').classList.toggle('hidden')" data-burger>
       <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
+    </button></div>
   </nav>
   <div id="mnav" class="hidden md:hidden bg-navy-900 border-t border-white/10 px-5 py-4 space-y-3 text-slate-200">
-    <a href="#expertise" class="block">Expertise</a><a href="#projets" class="block">Projets</a><a href="#parcours" class="block">Career</a><a href="#stack" class="block">Stack</a><a href="#freelance" class="block">Freelance</a><a href="#debuts" class="block">Early work</a><a href="#blog" class="block">Blog</a><a href="#contact" class="block text-gold font-semibold">Contact me</a><div><div class="inline-flex rounded-full border border-white/25 text-xs font-semibold overflow-hidden" role="group" aria-label="Language"><a href="index.html" hreflang="fr" data-lang="fr" class="px-2.5 py-1 text-slate-300 hover:bg-white/10">FR</a><a href="en.html" hreflang="en" data-lang="en" class="px-2.5 py-1 bg-gold text-navy" aria-current="true">EN</a></div></div>
+    <a href="#expertise" class="block">Expertise</a><a href="#projets" class="block">Projets</a><a href="#parcours" class="block">Career</a><a href="#stack" class="block">Stack</a><a href="#freelance" class="block">Freelance</a><a href="#debuts" class="block">Early work</a><a href="#blog" class="block">Blog</a><a href="#contact" class="block text-gold font-semibold">Contact me</a>
   </div>
 </header>
 
@@ -69,8 +69,7 @@ tailwind.config={theme:{extend:{colors:{navy:{DEFAULT:'#0F2A3D',900:'#0A1D2B',80
       <div class="mt-8 flex flex-wrap gap-3">
         <a href="#freelance" class="px-6 py-3 rounded-xl bg-gold text-navy font-semibold hover:bg-gold-600 hover:text-white transition">Work with me</a>
         <a href="#projets" class="px-6 py-3 rounded-xl border border-white/20 font-semibold hover:bg-white/10 transition">See my projects</a>
-        <button type="button" onclick="openCV()" class="px-6 py-3 rounded-xl border border-white/20 font-semibold hover:bg-white/10 transition">View my CV</button>
-        <a href="docs/CV_Carlos_Awo.pdf" download class="px-4 py-3 rounded-xl border border-white/20 font-semibold hover:bg-white/10 transition" aria-label="Download my CV" title="Download my CV">⤓</a>
+        <a href="docs/CV_Carlos_Awo.pdf" download class="px-6 py-3 rounded-xl border border-white/20 font-semibold hover:bg-white/10 transition" title="Download my CV">Download my CV</a>
         <a href="https://linkedin.com/in/carlos-awo/" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl border border-white/20 hover:bg-white/10 transition" aria-label="LinkedIn"><i class="devicon-linkedin-plain text-xl"></i></a>
         <a href="https://github.com/CarlosAwo" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl border border-white/20 hover:bg-white/10 transition" aria-label="GitHub"><i class="devicon-github-original text-xl"></i></a>
       </div>
