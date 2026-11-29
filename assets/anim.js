@@ -62,5 +62,16 @@
   hero.addEventListener('mouseleave',function(){t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')});
 })();
 
-/* Reveal aléatoire de la photo du hero */
-(function(){var i=document.querySelector('.photo-ring img');if(!i)return;var ids=[1, 2, 3, 4, 43, 44, 45, 46, 77, 82, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100];i.classList.add('rv-'+ids[Math.floor(Math.random()*ids.length)]);})();
+/* Reveal aléatoire de la photo du hero : se déclenche quand la photo devient visible (important sur mobile, où elle est sous le texte) */
+(function(){
+  var i=document.querySelector('.photo-ring img');if(!i)return;
+  var ids=[1, 2, 3, 4, 43, 44, 45, 46, 77, 82, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100];
+  var cls='rv-'+ids[Math.floor(Math.random()*ids.length)];
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+  i.classList.add('rv-wait');
+  var io=new IntersectionObserver(function(es){
+    if(!es[0].isIntersecting)return;
+    io.disconnect();i.classList.remove('rv-wait');i.classList.add(cls);
+  },{threshold:.45});
+  io.observe(i);
+})();

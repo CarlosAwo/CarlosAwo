@@ -82,5 +82,6 @@ main article.overflow-hidden{overflow:hidden}
 .rv-100{animation:pr100 1.5s cubic-bezier(.77,0,.18,1) .2s both}
 @keyframes photo-ring-in{from{opacity:0;transform:scale(.8)}to{opacity:.35;transform:scale(1)}}
 .photo-tilt{animation:none}
+.rv-wait{opacity:0}
 .photo-ring::before{animation:photo-ring-in .9s ease-out 1.1s both,photo-ring 5s ease-in-out 2s infinite}
 @media (prefers-reduced-motion:reduce){.photo-ring img{animation:none!important}}
