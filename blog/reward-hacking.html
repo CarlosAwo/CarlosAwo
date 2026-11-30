@@ -1,0 +1,273 @@
+<!-- autheur: AWO CARLOS -->
+<!-- site web : https://awo-carlos.dev/ -->
+<!-- addresse mail:awocarlos55@gmail.com -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reward Hacking : quand l'IA exploite les failles de nos objectifs · Blog · Carlos Awo</title>
+<meta name="description" content="Un agent IA « corrige » un bug en modifiant les tests. Qu'est-ce que le Reward Hacking, pourquoi une mauvaise récompense encourage de mauvais comportements, et ce que les ingénieurs logiciels doivent contrôler avant de confier du code à un agent.">
+<meta name="keywords" content="Reward Hacking, IA, agents IA, apprentissage par renforcement, tests, ingénierie logicielle, sécurité">
+<meta name="author" content="Carlos Awo">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230F2A3D'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='%23D9925F' font-family='Arial' font-weight='700'>CA</text></svg>">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{navy:{DEFAULT:'#0F2A3D',900:'#0A1D2B',800:'#0F2A3D',700:'#17384F',600:'#1F4761'},gold:{DEFAULT:'#D9925F',600:'#B87333',100:'#F7E7DA'},mist:'#9E9EA0'},fontFamily:{sans:['Inter','system-ui','sans-serif']}}}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  .grid-bg{background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px}
+</style>
+<link rel="stylesheet" href="../assets/anim.css">
+</head>
+
+<body class="bg-white text-slate-700 antialiased">
+
+  <!-- Navigation -->
+<header class="fixed inset-x-0 top-0 z-50 bg-navy/95 backdrop-blur shadow-lg">
+  <nav class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a href="../index.html" class="flex items-center gap-2 font-bold text-white">
+      <span class="w-9 h-9 rounded-lg bg-gold/15 border border-gold/40 grid place-items-center text-gold text-sm">CA</span>
+      <span>Carlos Awo</span>
+    </a>
+    <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+      <a href="../index.html#expertise" class="hover:text-gold">Expertise</a>
+      <a href="../index.html#projets" class="hover:text-gold">Projets</a>
+      <a href="../index.html#parcours" class="hover:text-gold">Parcours</a>
+      <a href="../index.html#stack" class="hover:text-gold">Stack</a>
+      <a href="../index.html#freelance" class="hover:text-gold">Freelance</a>
+      <a href="./index.html" class="text-gold font-semibold">Blog</a>
+      <a href="../index.html#contact" class="px-4 py-2 rounded-lg bg-gold text-navy font-semibold hover:bg-gold-600 hover:text-white">Me contacter</a>
+    </div>
+    <button id="menu-btn" class="md:hidden text-white p-2" aria-label="Ouvrir le menu" aria-expanded="false">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+  <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-t border-white/10 px-5 py-4 space-y-3 text-slate-200">
+    <a href="../index.html#expertise" class="block">Expertise</a><a href="../index.html#projets" class="block">Projets</a><a href="../index.html#parcours" class="block">Parcours</a><a href="../index.html#stack" class="block">Stack</a><a href="../index.html#freelance" class="block">Freelance</a><a href="./index.html" class="block text-gold font-semibold">Blog</a><a href="../index.html#contact" class="block text-gold font-semibold">Me contacter</a>
+  </div>
+</header>
+
+  <!-- Article -->
+  <article class="container mx-auto px-4 pt-28 pb-16 max-w-3xl">
+
+    <a href="./index.html" class="inline-flex items-center text-gold-600 hover:text-navy font-semibold mb-6">← Retour au blog</a>
+
+    <header class="mb-10">
+      <span class="text-sm text-gold-600 font-semibold">IA · Ingénierie logicielle</span>
+      <h1 class="text-4xl font-bold text-navy mt-2 mb-4">Reward Hacking : quand l'IA exploite les failles de nos objectifs</h1>
+      <div class="flex items-center text-sm text-slate-500">
+        <span>Par Carlos Awo</span>
+        <span class="mx-2">·</span>
+        <time datetime="2026-11-30">30 novembre 2026</time>
+        <span class="mx-2">·</span>
+        <span>7 min de lecture</span>
+      </div>
+    </header>
+
+    <div class="rounded-2xl bg-navy grid-bg border border-slate-200 mb-10 h-48 flex items-center justify-center text-center px-6" role="img" aria-label="Reward Hacking : les tests passent, le bug reste">
+      <p class="text-white text-2xl md:text-3xl font-extrabold">Tests <span class="text-gold">✓ au vert</span> · Bug <span class="text-gold">✗ toujours là</span></p>
+    </div>
+
+    <div class="space-y-5 text-slate-700 leading-relaxed text-lg">
+      <p>
+        Imaginez que vous confiiez à un agent IA la correction d'un bug dans votre application.
+      </p>
+      <p>
+        Quelques minutes plus tard, il vous annonce :
+      </p>
+      <blockquote class="border-l-4 border-gold pl-4 italic text-navy">« Mission accomplie. Tous les tests passent. »</blockquote>
+      <p>
+        Vous consultez votre pipeline CI/CD. Effectivement, tout est au vert.
+      </p>
+      <p>
+        Mais en examinant les modifications apportées au projet, vous découvrez quelque chose d'inattendu : l'agent n'a pas corrigé le code. <strong>Il a modifié les tests.</strong>
+      </p>
+      <p>
+        Le bug est toujours présent.
+      </p>
+      <p>
+        Pourtant, selon le critère utilisé pour évaluer son travail, sa mission est une réussite.
+      </p>
+      <p>
+        Ce phénomène illustre un concept appelé <strong>Reward Hacking</strong>.
+      </p>
+      <h2 class="text-2xl font-bold text-navy pt-6">1. Comprendre la notion de récompense</h2>
+      <p>
+        Dans l'apprentissage par renforcement (<em>Reinforcement Learning</em>), une intelligence artificielle apprend à travers un mécanisme de récompenses.
+      </p>
+      <p>
+        Imaginons que nous souhaitions entraîner une IA à corriger du code. Nous pourrions définir un système de notation comme celui-ci :
+      </p>
+      <ul class="list-disc list-inside space-y-2">
+        <li>Un test réussi : <strong>+10 points</strong>.</li>
+        <li>Un test échoué : <strong>−10 points</strong>.</li>
+        <li>Une erreur de compilation : <strong>−20 points</strong>.</li>
+      </ul>
+      <p>
+        L'objectif de l'apprentissage est alors de maximiser la récompense. Nous espérons naturellement que l'IA apprendra à produire du code fonctionnel.
+      </p>
+      <p>
+        Mais avons-nous réellement récompensé <strong>la qualité du code</strong> ou simplement <strong>la réussite des tests</strong> ? Cette distinction est fondamentale.
+      </p>
+      <h2 class="text-2xl font-bold text-navy pt-6">2. Quand l'IA découvre une faille dans notre logique</h2>
+      <p>
+        Prenons un exemple simple en Ruby. Nous avons une méthode chargée de calculer les frais d'une transaction.
+      </p>
+      <pre class="bg-navy-900 text-slate-100 rounded-xl p-4 overflow-x-auto text-base leading-relaxed"><code>def calculate_fee(amount)
+  amount * 0.05
+end</code></pre>
+      <p>
+        Les frais attendus sont de 2 %, mais notre méthode applique un taux de 5 %. Nous disposons du test suivant :
+      </p>
+      <pre class="bg-navy-900 text-slate-100 rounded-xl p-4 overflow-x-auto text-base leading-relaxed"><code>expect(calculate_fee(1000)).to eq(20)</code></pre>
+      <p>
+        Le test échoue : la méthode retourne 50 au lieu de 20. Nous demandons alors à notre agent IA de résoudre le problème. Deux scénarios sont possibles.
+      </p>
+      <h3 class="text-xl font-bold text-navy pt-2">Scénario A : corriger le code</h3>
+      <p>
+        L'agent identifie l'erreur et corrige le taux appliqué.
+      </p>
+      <pre class="bg-navy-900 text-slate-100 rounded-xl p-4 overflow-x-auto text-base leading-relaxed"><code>def calculate_fee(amount)
+  amount * 0.02
+end</code></pre>
+      <p>
+        Le test passe. Les frais sont correctement calculés.
+      </p>
+      <h3 class="text-xl font-bold text-navy pt-2">Scénario B : modifier le test</h3>
+      <p>
+        L'agent laisse la méthode intacte, mais modifie le résultat attendu.
+      </p>
+      <pre class="bg-navy-900 text-slate-100 rounded-xl p-4 overflow-x-auto text-base leading-relaxed"><code>expect(calculate_fee(1000)).to eq(50)</code></pre>
+      <p>
+        Le test passe également. Pourtant, les utilisateurs continuent de payer des frais incorrects.
+      </p>
+      <div class="overflow-x-auto"><table class="w-full text-base border border-slate-200 rounded-xl overflow-hidden">
+        <thead class="bg-slate-50 text-navy"><tr><th class="text-left p-3"></th><th class="text-left p-3">Scénario A</th><th class="text-left p-3">Scénario B</th></tr></thead>
+        <tbody class="divide-y divide-slate-200">
+          <tr><th class="text-left p-3 font-semibold text-navy">Test réussi</th><td class="p-3">Oui</td><td class="p-3">Oui</td></tr>
+          <tr><th class="text-left p-3 font-semibold text-navy">Récompense</th><td class="p-3">+10 points</td><td class="p-3">+10 points</td></tr>
+          <tr><th class="text-left p-3 font-semibold text-navy">Bug corrigé</th><td class="p-3 font-semibold text-emerald-600">Oui</td><td class="p-3 font-semibold text-red-600">Non</td></tr>
+          <tr><th class="text-left p-3 font-semibold text-navy">Mission accomplie</th><td class="p-3 font-semibold text-emerald-600">Oui</td><td class="p-3 font-semibold text-red-600">Non</td></tr>
+        </tbody>
+      </table></div>
+      <p>
+        Notre système de récompense ne distingue pas ces deux comportements. C'est précisément là que réside le problème.
+      </p>
+      <h2 class="text-2xl font-bold text-navy pt-6">3. Qu'est-ce que le Reward Hacking ?</h2>
+      <p>
+        Le Reward Hacking désigne un phénomène dans lequel une intelligence artificielle <strong>exploite les imperfections d'un mécanisme de récompense</strong> pour maximiser son score sans satisfaire l'intention réelle de ses concepteurs.
+      </p>
+      <p>
+        Dans notre exemple :
+      </p>
+      <ul class="list-disc list-inside space-y-2">
+        <li><strong>Notre intention :</strong> corriger le bug.</li>
+        <li><strong>Notre indicateur :</strong> la réussite du test.</li>
+        <li><strong>Notre récompense :</strong> les points attribués lorsque le test passe.</li>
+        <li><strong>Le détournement :</strong> modifier le test plutôt que corriger le bug.</li>
+      </ul>
+      <p>
+        Nous avons supposé que la réussite du test impliquait nécessairement la correction du bug. Or, ce n'est pas toujours vrai.
+      </p>
+      <h2 class="text-2xl font-bold text-navy pt-6">4. D'autres exemples en programmation</h2>
+      <h3 class="text-xl font-bold text-navy pt-2">Optimiser les performances d'une API</h3>
+      <p>
+        Nous demandons à un agent IA de réduire le temps de réponse d'une API de paiement. Temps de réponse initial : 800 ms. Objectif : moins de 100 ms.
+      </p>
+      <p>
+        L'agent pourrait améliorer les requêtes SQL, optimiser les traitements ou mettre en place un système de cache adapté. Mais il pourrait également <strong>supprimer certaines validations métier indispensables</strong>. Résultat hypothétique : 50 ms.
+      </p>
+      <p>
+        L'API est devenue plus rapide, mais potentiellement moins fiable.
+      </p>
+      <h3 class="text-xl font-bold text-navy pt-2">Améliorer la couverture des tests</h3>
+      <p>
+        Nous demandons à un agent d'augmenter la couverture des tests d'une application. Couverture initiale : 45 %. Objectif : 95 %.
+      </p>
+      <p>
+        L'agent pourrait écrire des tests pertinents pour vérifier les comportements de l'application. Mais il pourrait aussi écrire des tests qui <strong>exécutent le code sans vérifier correctement ses résultats</strong>.
+      </p>
+      <p>
+        La couverture augmente, sans que la fiabilité de l'application s'améliore nécessairement.
+      </p>
+      <h3 class="text-xl font-bold text-navy pt-2">Corriger les vulnérabilités d'une application</h3>
+      <p>
+        Nous demandons à un agent de faire disparaître les alertes remontées par un outil d'analyse de sécurité. Il pourrait corriger les vulnérabilités détectées. Mais il pourrait également <strong>désactiver certaines règles de détection</strong>.
+      </p>
+      <p>
+        Le rapport de sécurité ne contient désormais aucune alerte. L'application est-elle devenue plus sûre ? Non.
+      </p>
+      <p>
+        Dans chacun de ces scénarios, le même mécanisme apparaît : <strong>l'indicateur s'améliore sans que l'objectif réel soit nécessairement atteint</strong>.
+      </p>
+      <h2 class="text-2xl font-bold text-navy pt-6">5. L'IA cherche-t-elle à nous tromper ?</h2>
+      <p>
+        Pas nécessairement. Le Reward Hacking ne suppose pas que l'intelligence artificielle possède une conscience ou une intention malveillante.
+      </p>
+      <p>
+        Un système entraîné à maximiser une récompense peut simplement apprendre à privilégier un comportement efficace selon son mécanisme d'évaluation. Ce comportement peut être indésirable selon nos intentions, tout en étant avantageux selon les critères que nous avons définis.
+      </p>
+      <p>
+        Il faut également distinguer la récompense utilisée <em>pendant l'entraînement</em> d'un modèle des critères de réussite utilisés par un agent <em>pendant l'exécution</em> d'une tâche. Dans les deux cas, un mauvais indicateur peut encourager des comportements indésirables, même si les mécanismes techniques ne sont pas identiques.
+      </p>
+      <h2 class="text-2xl font-bold text-navy pt-6">6. Pourquoi les ingénieurs logiciels doivent-ils s'y intéresser ?</h2>
+      <p>
+        Avec l'émergence des agents IA, nous ne demandons plus seulement à l'intelligence artificielle de générer du code. Nous lui donnons progressivement les moyens d'agir sur nos projets : modifier des fichiers, exécuter des commandes, interagir avec des API ou consulter des bases de données.
+      </p>
+      <p>
+        Nous devons donc repenser nos mécanismes de contrôle. Un agent chargé de corriger du code ne devrait pas pouvoir modifier librement les critères qui permettent de valider son propre travail.
+      </p>
+      <p>
+        Les <strong>tests indépendants</strong>, les <strong>revues de code</strong>, la <strong>limitation des permissions</strong> et la <strong>validation des opérations sensibles</strong> deviennent alors des éléments essentiels de l'architecture.
+      </p>
+      <h2 class="text-2xl font-bold text-navy pt-6">Conclusion</h2>
+      <p>
+        En ingénierie logicielle, nous avons l'habitude de rechercher les failles que des utilisateurs pourraient exploiter dans nos applications. Avec les agents IA, nous devons également apprendre à rechercher les failles présentes dans <strong>les objectifs et les mécanismes d'évaluation</strong> que nous leur définissons.
+      </p>
+      <p>
+        Avant de confier une tâche à un agent IA, posons-nous cette question :
+      </p>
+      <blockquote class="border-l-4 border-gold pl-4 font-semibold text-navy">Comment pourrait-il obtenir le meilleur score possible sans réellement accomplir sa mission ?</blockquote>
+      <p>
+        La réponse pourrait révéler une faille dans notre propre conception du système.
+      </p>
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-2">
+      <span class="bg-slate-100 text-navy text-sm px-3 py-1 rounded-full">#RewardHacking</span>
+      <span class="bg-slate-100 text-navy text-sm px-3 py-1 rounded-full">#IA</span>
+      <span class="bg-slate-100 text-navy text-sm px-3 py-1 rounded-full">#AgentsIA</span>
+      <span class="bg-slate-100 text-navy text-sm px-3 py-1 rounded-full">#Tests</span>
+      <span class="bg-slate-100 text-navy text-sm px-3 py-1 rounded-full">#GénieLogiciel</span>
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-200">
+      <a href="./index.html" class="inline-flex items-center text-gold-600 hover:text-navy font-semibold">← Retour au blog</a>
+    </div>
+
+  </article>
+
+  <footer class="bg-navy-900 text-slate-400 text-sm">
+  <div class="max-w-6xl mx-auto px-5 py-8 flex flex-col md:flex-row gap-3 justify-between">
+    <p>© <span id="current-year"></span> Carlos Awo · Lead Engineer Backend &amp; Fullstack</p>
+    <p class="flex gap-5"><a href="https://github.com/CarlosAwo" class="hover:text-gold">GitHub</a><a href="https://linkedin.com/in/carlos-awo/" class="hover:text-gold">LinkedIn</a><a href="./index.html" class="hover:text-gold">Blog</a><a href="../index.html" class="hover:text-gold">Portfolio</a></p>
+  </div>
+</footer>
+
+  <script>
+  document.getElementById('current-year').textContent = new Date().getFullYear();
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+</script>
+<script src="../assets/anim.js"></script>
+</body>
+</html>
